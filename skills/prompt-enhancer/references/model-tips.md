@@ -1,0 +1,36 @@
+# Model-specific prompt tips
+
+Use the section for the model or tool the user named. These are conventions that tend to help, not hard rules: a clear, specific prompt works well everywhere.
+
+## Claude (Anthropic)
+- Wrap material and sections in XML-style tags: `<context>`, `<document>`, `<instructions>`, `<example>`, `<output_format>`. Claude follows tagged structure very reliably.
+- Put long documents or data *before* the instructions and the question at the end.
+- Explain the purpose behind instructions; Claude generalizes well from reasons.
+- To get structured output, describe the format or give an example inside `<example>` tags.
+
+## ChatGPT / GPT models (OpenAI)
+- Use Markdown headings (`# Role`, `# Task`, `# Constraints`, `# Output format`) and bullet lists.
+- Separate pasted material with triple quotes `"""` or triple backticks.
+- For JSON output, give the exact schema and say "return only valid JSON".
+- For reasoning models, state the goal and the constraints clearly and skip "think step by step" instructions; they reason internally.
+
+## Gemini (Google)
+- Markdown sections or simple labelled blocks (`Context:`, `Task:`, `Format:`) work well.
+- Be explicit about the length and format; give one short example when the style matters.
+- For multimodal input, refer to each attached image or file explicitly ("In the first image…").
+
+## Open-source / local models (Llama, Mistral, Qwen, etc.)
+- Keep prompts shorter and more direct; put the most important instruction first and repeat it briefly at the end.
+- Give an explicit example of the output format; smaller models copy examples closely.
+
+## Coding agents (Codex, Claude Code, Cursor, Gemini CLI, Copilot)
+- State the goal, the relevant files, paths or functions, and the constraints (style, frameworks, what must not change).
+- Say how to verify: which tests or commands to run and what "done" looks like.
+- Ask for a short summary of what was changed and why.
+
+## Image models (Midjourney, DALL·E / GPT image, Stable Diffusion, Imagen, Flux)
+- Lead with the subject, then style, medium, composition, lighting, color palette, mood and camera/lens details.
+- Use concrete visual descriptors instead of abstract instructions.
+- Midjourney: comma-separated descriptors plus parameters such as `--ar 16:9`.
+- Stable Diffusion: also suggest a negative prompt (things to exclude).
+- DALL·E / GPT image and Imagen: natural full sentences work best.

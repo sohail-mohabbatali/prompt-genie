@@ -1,0 +1,18 @@
+{
+  "name": "prompt-enhancer-marketplace",
+  "description": "Marketplace for the Prompt Enhancer plugin by Sohail Mohabbat Ali.",
+  "owner": {
+    "name": "Sohail Mohabbat Ali",
+    "url": "https://github.com/sohail-mohabbatali"
+  },
+  "plugins": [
+    {
+      "name": "prompt-enhancer",
+      "source": "./",
+      "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": ["prompt-engineering", "productivity", "writing"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "prompt-enhancer",
+  "displayName": "Prompt Enhancer",
+  "version": "1.0.0",
+  "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
+  "author": {
+    "name": "Sohail Mohabbat Ali",
+    "url": "https://github.com/sohail-mohabbatali"
+  },
+  "homepage": "https://github.com/sohail-mohabbatali/prompt-enhancer",
+  "repository": "https://github.com/sohail-mohabbatali/prompt-enhancer",
+  "license": "MIT",
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "prompt-enhancer",
+    "brain-dump",
+    "productivity",
+    "agent-skills"
+  ]
+}

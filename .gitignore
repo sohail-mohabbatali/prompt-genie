@@ -1,0 +1,13 @@
+# Build output (attach .skill bundles to GitHub releases instead)
+dist/
+*.skill
+
+# Skill-creator test workspaces
+*-workspace/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

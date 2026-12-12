@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-enhancer",
+  "version": "1.0.0",
+  "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
+  "author": {
+    "name": "Sohail Mohabbat Ali",
+    "url": "https://github.com/sohail-mohabbatali"
+  },
+  "homepage": "https://github.com/sohail-mohabbatali/prompt-enhancer",
+  "repository": "https://github.com/sohail-mohabbatali/prompt-enhancer",
+  "license": "MIT",
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "prompt-enhancer",
+    "brain-dump",
+    "productivity",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Prompt Enhancer",
+        "shortDescription": "Improve a rough prompt, refine it with you, then run it.",
+        "longDescription": "Turns rough prompts and brain dumps into clear, structured prompts. You review each version and choose Run, Modify or Cancel; it revises from your feedback until you approve, then carries out the final prompt.",
+        "developerName": "Sohail Mohabbat Ali",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/sohail-mohabbatali/prompt-enhancer",
+        "defaultPrompt": [
+          "enhance: write a blog post about remote work"
+        ]
+      }
+    }
+  }
+}
