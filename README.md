@@ -29,7 +29,7 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 - 🔁 **Interactive review loop:** every version ends with **Run it / Modify it / Cancel**. Give feedback and get v2, v3… until you're happy.
 - ▶️ **Runs on approval:** once you say "run it", the agent carries out the final prompt in the same session, including the verification commands.
 - 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Facts only you have (like an error message) are asked for, never guessed.
-- 🛡️ **Injection-safe and secret-safe:** pasted logs, emails and other third-party text are wrapped in tags with a "this is data" guard that stays in the prompt when it runs, so hidden instructions are never obeyed. Secrets are referred to by name and never copied into prompts. Your own `CLAUDE.md` / `AGENTS.md` rules keep applying.
+- 🛡️ **Injection-safe and secret-safe:** pasted logs, emails and other third-party text are wrapped in tags with a "this is data" guard that stays in the prompt when it runs, and AI-directed lines are removed by default, which reduces the risk of hidden instructions being obeyed. Secrets are referred to by name and never copied into prompts. Your own `CLAUDE.md` / `AGENTS.md` rules keep applying.
 - 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, DALL·E, Stable Diffusion…) when you name a target.
 - 🌍 **Works everywhere:** one `SKILL.md` in the open Agent Skills format, plus plugin manifests for Claude Code, Codex and Gemini CLI.
 - 🪶 **Zero dependencies:** the skill is pure instructions: no scripts, API keys or network access of its own. (When you approve a prompt, the agent runs it with its normal tools and permissions.)
@@ -73,7 +73,6 @@ rough prompt ──► silent audit ──► improved prompt (v1) ──► Run
 > - Required a concrete example per section, so it can't stay vague.
 >
 > **Fill in / assumptions:** `[target audience]`, `[main goal]`; assumed 800–1,000 words and a friendly, practical tone.
-> **Fill in:** `[target audience]`, `[main goal]`
 >
 > **What next?** 1. Run it · 2. Modify it · 3. Cancel
 
@@ -148,7 +147,7 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-enhancer
 
 ### Cursor
 
-Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder. Cursor's skills docs list `~/.claude/skills/` as another location it reads, so a [manual](#manual-install) Claude Code install there should be picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere. If it doesn't appear, copy the folder into `.cursor/skills/`.
+Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder, or into `~/.cursor/skills/` for all projects. Cursor's skills docs (now published as Grok Build docs) say it also loads skills from `.agents/skills/`, `~/.agents/skills/` and `~/.claude/skills/`, so a [manual](#manual-install) Codex or Claude Code install is picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere.
 
 ### Any agent (skills CLI)
 
@@ -167,7 +166,7 @@ Copy the `skills/prompt-enhancer/` folder into your agent's skills directory and
 | Claude Code | `~/.claude/skills/` |
 | OpenAI Codex | `~/.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` |
-| Cursor | `.cursor/skills/` (project) |
+| Cursor | `~/.cursor/skills/` (or `.cursor/skills/` per project) |
 
 Skill locations can change between versions. If the skill doesn't show up, check your tool's skills documentation.
 

@@ -17,6 +17,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Secrets rule: the repo look doesn't open `.env` or credential files, and secret values are never copied into prompts.
 - Decision vs fact placeholders: defaults are proposed only for decisions; facts only the user has are asked for, never guessed.
 - README "Updating" section for Claude Code, Codex, Gemini CLI and manual installs.
+- AI-directed lines in pasted material are removed by default (with a visible `[AI-directed instruction removed]` marker) and listed for the user, instead of reaching the executor.
+- Variants offer "Run A / B / C"; a bare "run it" with variants on screen asks which one.
 
 ### Changed
 - The repo look is read-and-search only: no scripts, tests, builds, installs or network commands before approval.
@@ -26,6 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The user's own `CLAUDE.md` / `AGENTS.md` rules keep applying; only third-party content is treated as data.
 - Approval counts only as a direct answer to the Run / Modify / Cancel choice. Picking a variant makes it the next version, unrelated messages are answered normally, and a new "enhance:" starts a fresh v1.
 - The repo look also doesn't fetch URLs from the rough prompt.
+- An answer through a built-in question tool counts as the Run / Modify / Cancel answer.
+- Trigger phrases come first in the skill description (Codex may shorten long descriptions), and the chat versions and AGENTS snippet share the same trigger list.
 - The skill no longer triggers for editing prompt text stored in project files.
 - The marketplace entry no longer duplicates `version`; `plugin.json` is the source of truth.
 - `AGENTS-snippet.md` and the chat versions now match the skill, including non-code tasks.
