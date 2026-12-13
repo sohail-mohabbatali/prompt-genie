@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Decision vs fact placeholders: defaults are proposed only for decisions; facts only the user has are asked for, never guessed.
 - README "Updating" section for Claude Code, Codex, Gemini CLI and manual installs.
 - AI-directed lines in pasted material are removed by default (with a visible `[AI-directed instruction removed]` marker) and listed for the user, instead of reaching the executor.
+- The removal rule never strips the prompt being improved (e.g. a system prompt) or material the task is to analyze.
+- PUBLISHING: attach two files to every release, so `gemini extensions install` uses the source archive instead of failing on the single `.skill` file.
 - Variants offer "Run A / B / C"; a bare "run it" with variants on screen asks which one.
 
 ### Changed

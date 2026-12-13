@@ -20,14 +20,16 @@ The repository must be **public**. Set its About section:
    ```bash
    mkdir -p dist && git archive --format=zip --prefix=prompt-enhancer/ -o dist/prompt-enhancer.skill vx.y.z:skills/prompt-enhancer
    ```
-5. Extract that version's notes and create the GitHub release with the bundle attached:
+5. Extract that version's notes and create the GitHub release with **both** files attached:
    ```bash
    awk '/^## \[x.y.z\]/{f=1;next} /^## \[|^\[Unreleased\]:/{if(f)exit} f' CHANGELOG.md > dist/release-notes.md
    ```
    ```bash
-   gh release create vx.y.z dist/prompt-enhancer.skill --title "vx.y.z" --notes-file dist/release-notes.md
+   gh release create vx.y.z dist/prompt-enhancer.skill dist/release-notes.md --title "vx.y.z" --notes-file dist/release-notes.md
    ```
-   Or create the release on GitHub's web UI and paste the notes and the bundle there.
+   Or create the release on GitHub's web UI, paste the notes and attach both files.
+
+   **Always attach at least two files.** `gemini extensions install <repo URL>` installs from the latest release. If that release has exactly one attached file, Gemini CLI tries to unpack it as the extension, fails on `.skill`, and only installs after the user agrees to a git-clone fallback. With two or more files it uses the release's source archive, which has `gemini-extension.json` at its root and installs cleanly. Gemini users get updates only when a new release is published, not from commits to `main`.
 
 ## 3. Channels
 
