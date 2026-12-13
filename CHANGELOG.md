@@ -5,19 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
-- Plugin icon at `.claude-plugin/icon.png`, also shown at the top of the README.
-
 ## [2.0.0] - 2026-12-14
 
 The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhancer is its first skill; its behavior is unchanged.
+
+### Added
+- Plugin icon (a genie lamp) at `.claude-plugin/icon.png`, also shown at the top of the README.
 
 ### Changed
 - **Breaking:** the plugin is renamed from `prompt-enhancer` to `prompt-genie`, and the repository moves to `sohail-mohabbatali/prompt-genie`. Install with `prompt-genie@prompt-genie`; the skill is invoked as `/prompt-genie:prompt-enhancer` in Claude Code. Existing v1.x installs must be removed and reinstalled (see the README's upgrade section).
 - The marketplace index in the repo is renamed to `prompt-genie`. It only makes the repo installable from GitHub; there is no separate store.
 - Chat-app and `AGENTS.md` versions moved to `chat-versions/prompt-enhancer/`, so each skill gets its own folder.
 - README reorganized around the collection, with a skills table, a per-skill section, a global (user-level) install recommendation and `-g` for the skills CLI.
-- PUBLISHING builds one `.skill` bundle per skill; CONTRIBUTING explains how to add a new skill.
+- PUBLISHING builds one `.skill` bundle per skill and documents submitting to Anthropic's Claude plugin directory; CONTRIBUTING explains how to add a new skill.
 
 ## [1.1.0] - 2026-12-13
 
