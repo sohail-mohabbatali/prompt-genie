@@ -9,7 +9,7 @@
 [Agent Skills](https://agentskills.io) packaged as one plugin, built for development in **Claude Code** and **OpenAI Codex**. They also work in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.1-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -235,7 +235,7 @@ The skill activates only when you ask for prompt improvement; all other messages
 
 During the loop, reply with:
 
-- **`run it`** (or `1`, `yes`, `go`) to execute the latest version.
+- **`run it`** (or `1`, `yes`, `go`) to execute the latest version. If the prompt still has blanks, it lists just those blanks with suggested defaults; fill them in or reply `use defaults`, and it runs straight away.
 - **Any feedback** (`make it shorter`, `audience is beginners`, `add an example`) to get the next version. A "yes, but…" with changes also counts as feedback, so you always see the final version before it runs.
 - **`cancel`** (or `3`) to stop and keep the prompt for copying.
 

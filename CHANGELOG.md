@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-14
+
+### Changed
+- Prompt Enhancer: saying "run it" while the prompt still has blanks no longer shows the whole prompt again for a second yes. It lists just the blanks, with a suggested default for each choice and "no default" for facts only you know. Fill them in or reply "use defaults", and it runs straight away, naming the values it used. Missing facts are still never invented, and a reply that changes anything else still shows a new version first.
+
 ## [2.0.0] - 2026-12-14
 
 The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhancer is its first skill; its behavior is unchanged.
@@ -67,7 +72,8 @@ The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhanc
 - Plugin manifests for Claude Code (with a marketplace), OpenAI Codex and Gemini CLI.
 - Paste-in versions for ChatGPT, Gemini web and other chat apps, plus an `AGENTS.md` snippet.
 
-[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/releases/tag/v1.0.0

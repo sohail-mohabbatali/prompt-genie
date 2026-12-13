@@ -143,7 +143,7 @@ If the user asks "why?", "show the analysis" or "audit it", show the Step 3 audi
 
 ## Step 6: Handle the reply
 
-Approval counts only as a direct answer to the "What next?" choice for the version on screen.
+Approval counts only as a direct answer to the "What next?" choice for the version on screen, or as a reply that fills the blanks you listed after "run it" (see below).
 
 - **Approval:** "run it", "1", "yes", "go", "do it", with no changes attached. Go to Step 7.
 - **Feedback:** changes, extra details, filled-in placeholders, "shorter", "add tests". Apply it, re-run the Step 3 and Step 4 checks on the changed parts, bump the version (v2, v3…) and present again. Keep everything the user already agreed to unless they ask to change it. Repeat as often as they need.
@@ -153,11 +153,19 @@ Approval counts only as a direct answer to the "What next?" choice for the versi
 - **Unclear** ("hmm ok", or a question about the prompt): answer it briefly, then offer the three choices again. A "yes" to a different question you asked is not approval to run.
 - **Unrelated message** (a question or task that isn't about this prompt): answer it normally, leave the prompt as it is, and don't fold the message into the next version. A new "enhance: …" starts a fresh v1 for the new prompt.
 
-**Unfilled placeholders at "run it":** don't run a prompt with literal `[placeholders]`, and don't silently fill them in either.
-- For **decision placeholders**, propose values (sensible defaults, or what you found in the repo) and show them as a final version.
-- For **fact placeholders**, ask the user for them once, in one short list. If they'd rather go ahead without them, rewrite those lines so the executor investigates or asks instead.
+**Unfilled placeholders at "run it":** don't run a prompt with literal `[placeholders]`, and don't fill them in silently. Instead of showing the whole prompt again, reply with only a short numbered list of the open blanks, then wait:
 
-The user's next "yes" approves exactly the version shown. "Just use defaults", said after you've listed the defaults, also counts as approval.
+> Before I run it, fill in these blanks (or reply "use defaults"):
+> 1. Closing line (default: "Feedback welcome, reply in thread.")
+> 2. Error message (no default; only you have this)
+
+- Give each **decision placeholder** its default (a sensible value, or what you found in the repo), so the user can accept it.
+- Mark each **fact placeholder** as having no default. Never invent one.
+
+Then handle the reply:
+- **It only fills blanks** (values, "use defaults", "1 is fine, 2 is: …"): fill them into the approved prompt and run it right away, with no further confirmation, because the user has now supplied or accepted every value. Start your reply with one line naming the values you used.
+- **A fact is still missing** (e.g. "use defaults" while a fact blank has no default): ask for that fact once more. If the user says to skip it, rewrite that line so the executor investigates it or leaves it out, then run.
+- **It also changes something else** ("…and make it shorter"): that's feedback. Show the new version and ask again, because the user hasn't seen the changed prompt.
 
 ## Step 7: Run the approved prompt
 

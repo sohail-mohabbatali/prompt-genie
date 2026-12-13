@@ -1,5 +1,5 @@
 {
   "name": "prompt-genie",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A growing collection of prompt skills for coding agents and chat. First skill: Prompt Enhancer, which turns rough prompts and brain dumps into clear prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it."
 }
