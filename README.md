@@ -28,10 +28,11 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 - 🛠️ **Made for coding agents:** in Claude Code and Codex it takes a quick read-only look at your repo, so prompts use your real files, stack and test commands. Coding prompts follow an investigate → plan → implement → verify structure with acceptance criteria and scope guardrails.
 - 🔁 **Interactive review loop:** every version ends with **Run it / Modify it / Cancel**. Give feedback and get v2, v3… until you're happy.
 - ▶️ **Runs on approval:** once you say "run it", the agent carries out the final prompt in the same session, including the verification commands.
-- 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Instructions hidden in pasted logs or emails are treated as data, not obeyed.
+- 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Facts only you have (like an error message) are asked for, never guessed.
+- 🛡️ **Injection-safe and secret-safe:** pasted logs, emails and other third-party text are wrapped in tags with a "this is data" guard that stays in the prompt when it runs, so hidden instructions are never obeyed. Secrets are referred to by name and never copied into prompts. Your own `CLAUDE.md` / `AGENTS.md` rules keep applying.
 - 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, DALL·E, Stable Diffusion…) when you name a target.
 - 🌍 **Works everywhere:** one `SKILL.md` in the open Agent Skills format, plus plugin manifests for Claude Code, Codex and Gemini CLI.
-- 🪶 **Zero dependencies:** pure instructions, with no scripts, API keys or network access.
+- 🪶 **Zero dependencies:** the skill is pure instructions: no scripts, API keys or network access of its own. (When you approve a prompt, the agent runs it with its normal tools and permissions.)
 
 ## How it works
 
@@ -66,7 +67,12 @@ rough prompt ──► silent audit ──► improved prompt (v1) ──► Run
 >
 > Output the post in Markdown, starting with a compelling title.
 > ```
-> **What I improved:** added a role, an audience, a goal, a length, a tone and a structure.
+> **What I improved**
+> - Added a writer role and a clear goal, so the post has a point of view instead of generic advice.
+> - Set a length, tone and structure, so the output is predictable.
+> - Required a concrete example per section, so it can't stay vague.
+>
+> **Fill in / assumptions:** `[target audience]`, `[main goal]`; assumed 800–1,000 words and a friendly, practical tone.
 > **Fill in:** `[target audience]`, `[main goal]`
 >
 > **What next?** 1. Run it · 2. Modify it · 3. Cancel
@@ -129,7 +135,7 @@ You can also install it from the Plugins directory in the Codex / ChatGPT deskto
 Skill-only alternative (no plugin):
 
 ```bash
-tmp=$(mktemp -d) && git clone --depth 1 https://github.com/sohail-mohabbatali/prompt-enhancer.git "$tmp" && mkdir -p ~/.agents/skills && cp -R "$tmp/skills/prompt-enhancer" ~/.agents/skills/
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/sohail-mohabbatali/prompt-enhancer.git "$tmp" && mkdir -p ~/.agents/skills && cp -R "$tmp/skills/prompt-enhancer" ~/.agents/skills/ && rm -rf "$tmp"
 ```
 
 In the Codex CLI, type `$prompt-enhancer` (or `$` / `/skills` to pick it) to invoke it explicitly.
@@ -142,7 +148,7 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-enhancer
 
 ### Cursor
 
-Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder. Cursor's docs say it also loads skills from `~/.claude/skills/`, so a [manual](#manual-install) Claude Code install there is picked up too (a Claude Code *plugin* install is not, because plugins live elsewhere).
+Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder. Cursor's skills docs list `~/.claude/skills/` as another location it reads, so a [manual](#manual-install) Claude Code install there should be picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere. If it doesn't appear, copy the folder into `.cursor/skills/`.
 
 ### Any agent (skills CLI)
 
@@ -169,6 +175,13 @@ Skill locations can change between versions. If the skill doesn't show up, check
 
 These apps can't load skills, so use the paste-in instructions in [`chat-versions/chatgpt-gemini.md`](chat-versions/chatgpt-gemini.md): a compact version for custom-instruction fields and a full version for Custom GPTs, Gemini Gems and Claude Projects. For agents that read `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, use [`chat-versions/AGENTS-snippet.md`](chat-versions/AGENTS-snippet.md).
 
+### Updating
+
+- **Claude Code:** third-party marketplaces don't auto-update by default. From your terminal run `claude plugin marketplace update prompt-enhancer-marketplace`, then `claude plugin update prompt-enhancer@prompt-enhancer-marketplace` (or turn on auto-update for this marketplace in `/plugin`).
+- **Codex:** `codex plugin marketplace upgrade prompt-enhancer-marketplace`, then `codex plugin add prompt-enhancer@prompt-enhancer-marketplace` to install the new version.
+- **Gemini CLI:** `gemini extensions update prompt-enhancer`.
+- **Manual / skills CLI installs:** copy the folder again, or run `npx skills update`.
+
 ## Usage
 
 The skill activates only when you ask for prompt improvement; all other messages are answered normally.
@@ -184,7 +197,7 @@ The skill activates only when you ask for prompt improvement; all other messages
 | `enhance: <prompt>, give me 3 options` | Shows variants A/B/C to choose from |
 | `/prompt-enhancer:prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (plugin install) |
 | `/prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (manual install in `~/.claude/skills/`) |
-| `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex |
+| `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex (skill install). For a Codex plugin install, type `$` or run `/skills` and pick Prompt Enhancer, or just start with `enhance:` |
 
 During the loop, reply with:
 

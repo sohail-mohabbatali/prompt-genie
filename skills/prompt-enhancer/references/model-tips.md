@@ -10,7 +10,7 @@ Use the section for the model or tool the user named. These are conventions that
 
 ## ChatGPT / GPT models (OpenAI)
 - Use Markdown headings (`# Role`, `# Task`, `# Constraints`, `# Output format`) and bullet lists.
-- Separate pasted material with triple quotes `"""` or triple backticks.
+- Separate pasted material with XML-style tags (`<log>…</log>`) or triple quotes `"""`. Avoid triple backticks as delimiters, since the whole prompt is shown in a code block.
 - For JSON output, give the exact schema and say "return only valid JSON".
 - For reasoning models, state the goal and the constraints clearly and skip "think step by step" instructions; they reason internally.
 

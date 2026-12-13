@@ -14,7 +14,7 @@ The repository must be **public**. Set its About section:
 2. In `CHANGELOG.md`, move the **Unreleased** entries under a new `## [x.y.z] - YYYY-MM-DD` heading and update the compare links at the bottom.
 3. Commit, tag and push (replace `x.y.z`):
    ```bash
-   git commit -am "chore: release vx.y.z" && git tag vx.y.z && git push origin main vx.y.z
+   git add -A && git commit -m "chore: release vx.y.z" && git tag vx.y.z && git push origin main vx.y.z
    ```
 4. Build the `.skill` bundle from the tag, not your working tree, so it contains exactly what was released:
    ```bash
