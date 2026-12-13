@@ -88,6 +88,9 @@ rough prompt ──► silent audit ──► improved prompt (v1) ──► Run
 
 Pick the tool you use. Every option installs the same skill from [`skills/prompt-enhancer/`](skills/prompt-enhancer/).
 
+> [!TIP]
+> **Install it globally (user-level).** A prompt enhancer is useful everywhere, not just in one repo. A global install makes it available in every project and every new session, with nothing to set up per repo. The commands below install globally unless noted. Use a project-level install only if you want to share the skill with a team through the repo.
+
 ### Claude Code (plugin, recommended)
 
 Inside Claude Code:
@@ -110,8 +113,10 @@ claude plugin marketplace add sohail-mohabbatali/prompt-enhancer
 ```
 
 ```bash
-claude plugin install prompt-enhancer@prompt-enhancer-marketplace
+claude plugin install prompt-enhancer@prompt-enhancer-marketplace --scope user
 ```
+
+`user` is the default scope and makes the plugin available in every project. (`project` and `local` limit it to one repo.)
 
 ### Claude apps (claude.ai / desktop)
 
@@ -147,19 +152,21 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-enhancer
 
 ### Cursor
 
-Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder, or into `~/.cursor/skills/` for all projects. Cursor's skills docs (now published as Grok Build docs) say it also loads skills from `.agents/skills/`, `~/.agents/skills/` and `~/.claude/skills/`, so a [manual](#manual-install) Codex or Claude Code install is picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere.
+Copy `skills/prompt-enhancer/` into `~/.cursor/skills/` so it works in all projects (recommended), or into a project's `.cursor/skills/` folder for that project only. Cursor's skills docs (now published as Grok Build docs) say it also loads skills from `.agents/skills/`, `~/.agents/skills/` and `~/.claude/skills/`, so a [manual](#manual-install) Codex or Claude Code install is picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere.
 
 ### Any agent (skills CLI)
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) installs into most agents that support Agent Skills:
 
 ```bash
-npx skills add sohail-mohabbatali/prompt-enhancer
+npx skills add sohail-mohabbatali/prompt-enhancer -g
 ```
+
+`-g` installs it globally. Without it, the skills CLI installs into the current project only.
 
 ### Manual install
 
-Copy the `skills/prompt-enhancer/` folder into your agent's skills directory and restart the agent:
+Copy the `skills/prompt-enhancer/` folder into your agent's user-level skills directory (so it works in every project) and restart the agent:
 
 | Agent | User-level skills directory |
 |---|---|
