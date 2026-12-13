@@ -1,17 +1,21 @@
 {
-  "name": "prompt-enhancer-marketplace",
-  "description": "Marketplace for the Prompt Enhancer plugin by Sohail Mohabbat Ali.",
+  "name": "prompt-genie",
+  "description": "Install the Prompt Genie plugin by Sohail Mohabbat Ali from this repository.",
   "owner": {
     "name": "Sohail Mohabbat Ali",
     "url": "https://github.com/sohail-mohabbatali"
   },
   "plugins": [
     {
-      "name": "prompt-enhancer",
+      "name": "prompt-genie",
       "source": "./",
-      "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
+      "description": "A growing collection of prompt skills for coding agents and chat. First skill: Prompt Enhancer, which turns rough prompts and brain dumps into clear prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
       "category": "productivity",
-      "tags": ["prompt-engineering", "productivity", "writing"]
+      "tags": [
+        "prompt-engineering",
+        "productivity",
+        "writing"
+      ]
     }
   ]
 }

@@ -1,27 +1,158 @@
 <div align="center">
 
-# ✨ Prompt Enhancer
+# 🧞 Prompt Genie
 
-**Turn rough prompts and brain dumps into great prompts. Review them, refine them, then run them.**
+**A growing collection of prompt skills for coding agents and chat apps.**
 
-An [Agent Skill](https://agentskills.io) and plugin built for development in **Claude Code** and **OpenAI Codex**. It also works in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
+[Agent Skills](https://agentskills.io) packaged as one plugin, built for development in **Claude Code** and **OpenAI Codex**. They also work in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Features](#features) • [How it works](#how-it-works) • [Installation](#installation) • [Usage](#usage) • [Project structure](#project-structure) • [Contributing](#contributing)
+[Skills](#skills) • [Installation](#installation) • [Prompt Enhancer](#-prompt-enhancer) • [Project structure](#project-structure) • [Contributing](#contributing)
 
 </div>
 
 ---
 
-## Why?
+## Skills
 
-Most disappointing AI answers come from vague prompts. Writing a good prompt (with a role, context, constraints and an output format) takes time most people don't spend. **Prompt Enhancer** does that work for you and keeps you in control: nothing runs until you approve the prompt.
+| Skill | What it does | Invoke |
+|---|---|---|
+| ✨ [**Prompt Enhancer**](#-prompt-enhancer) | Turns rough prompts and brain dumps into great prompts. You review and refine them in a Run / Modify loop, and it runs the final version once you approve. | `enhance: …`, "improve my prompt", `/prompt-genie:prompt-enhancer` |
 
-## Features
+More skills are on the way. Install the plugin once and new skills arrive with each update.
+
+## Installation
+
+Install the plugin once to get every skill in it.
+
+> [!TIP]
+> **Install it globally (user-level).** Prompt skills are useful everywhere, not just in one repo. A global install makes them available in every project and every new session, with nothing to set up per repo. The commands below install globally unless noted. Use a project-level install only if you want to share the skills with a team through the repo.
+
+### Claude Code (recommended)
+
+Inside Claude Code 2.1.275 or later, install straight from this GitHub repo:
+
+```
+/plugin install prompt-genie --marketplace sohail-mohabbatali/prompt-genie
+```
+
+On older versions, add the repo first, then install:
+
+```
+/plugin marketplace add sohail-mohabbatali/prompt-genie
+/plugin install prompt-genie@prompt-genie
+```
+
+Or from your terminal:
+
+```bash
+claude plugin marketplace add sohail-mohabbatali/prompt-genie
+```
+
+```bash
+claude plugin install prompt-genie@prompt-genie --scope user
+```
+
+`user` is the default scope and makes the plugin available in every project. (`project` and `local` limit it to one repo.)
+
+> [!NOTE]
+> Claude Code and Codex install plugins from GitHub through a small `marketplace.json` index in the repo. That's why the commands mention a "marketplace": it is just this repository, named `prompt-genie`, not a separate store.
+
+### OpenAI Codex
+
+```bash
+codex plugin marketplace add sohail-mohabbatali/prompt-genie
+```
+
+```bash
+codex plugin add prompt-genie@prompt-genie
+```
+
+You can also install it from the Plugins directory in the Codex / ChatGPT desktop app after adding the repo.
+
+Skills-only alternative (no plugin):
+
+```bash
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/sohail-mohabbatali/prompt-genie.git "$tmp" && mkdir -p ~/.agents/skills && cp -R "$tmp"/skills/* ~/.agents/skills/ && rm -rf "$tmp"
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/sohail-mohabbatali/prompt-genie
+```
+
+### Claude apps (claude.ai / desktop Chat)
+
+Each skill is attached to the [latest release](https://github.com/sohail-mohabbatali/prompt-genie/releases/latest) as a `.skill` file, e.g. `prompt-enhancer.skill`. Download it and upload it in **Settings → Capabilities → Skills** (requires a plan or org that allows custom skills, with code execution turned on).
+
+### Cursor
+
+Copy the folders inside `skills/` into `~/.cursor/skills/` so they work in all projects (recommended), or into a project's `.cursor/skills/` folder for that project only. Cursor's skills docs (now published as Grok Build docs) say it also loads skills from `.agents/skills/`, `~/.agents/skills/` and `~/.claude/skills/`, so a [manual](#manual-install) Codex or Claude Code install is picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere.
+
+### Any agent (skills CLI)
+
+The [`skills` CLI](https://github.com/vercel-labs/skills) installs into most agents that support Agent Skills:
+
+```bash
+npx skills add sohail-mohabbatali/prompt-genie -g
+```
+
+`-g` installs globally. Without it, the skills CLI installs into the current project only.
+
+### Manual install
+
+Copy the folders inside `skills/` into your agent's user-level skills directory (so they work in every project) and restart the agent:
+
+| Agent | User-level skills directory |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| OpenAI Codex | `~/.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` |
+| Cursor | `~/.cursor/skills/` (or `.cursor/skills/` per project) |
+
+Skill locations can change between versions. If a skill doesn't show up, check your tool's skills documentation.
+
+### ChatGPT, Gemini web, Copilot, Perplexity and other chat apps
+
+These apps can't load skills, so each skill has paste-in versions in [`chat-versions/`](chat-versions/). For Prompt Enhancer, see [Chat apps](#chat-apps-and-agentsmd).
+
+### Updating
+
+- **Claude Code:** marketplaces added from GitHub don't auto-update by default. From your terminal run `claude plugin marketplace update prompt-genie`, then `claude plugin update prompt-genie@prompt-genie` (or turn on auto-update for it in `/plugin`).
+- **Codex:** `codex plugin marketplace upgrade prompt-genie`, then `codex plugin add prompt-genie@prompt-genie` to install the new version.
+- **Gemini CLI:** `gemini extensions update prompt-genie`.
+- **Manual / skills CLI installs:** copy the folders again, or run `npx skills update`.
+
+### Upgrading from the old `prompt-enhancer` plugin (v1.x)
+
+Version 2.0.0 renamed the plugin from `prompt-enhancer` to `prompt-genie`. Existing installs don't switch over automatically, so remove the old one and install the new one as shown above:
+
+```bash
+claude plugin uninstall prompt-enhancer@prompt-enhancer-marketplace && claude plugin marketplace remove prompt-enhancer-marketplace
+```
+
+```bash
+codex plugin remove prompt-enhancer@prompt-enhancer-marketplace && codex plugin marketplace remove prompt-enhancer-marketplace
+```
+
+```bash
+gemini extensions uninstall prompt-enhancer
+```
+
+---
+
+## ✨ Prompt Enhancer
+
+**Turn rough prompts and brain dumps into great prompts. Review them, refine them, then run them.**
+
+Most disappointing AI answers come from vague prompts. Writing a good prompt (with a role, context, constraints and an output format) takes time most people don't spend. Prompt Enhancer does that work for you and keeps you in control: nothing runs until you approve the prompt.
+
+### Features
 
 - 🪄 **Rewrites rough input** (one-liners, vague ideas, messy brain dumps) into clear, structured prompts.
 - 🔍 **Silent audit:** before drafting, it critiques your prompt and runs a failure-mode analysis (partial work, made-up facts, ambiguity, scope creep, edge cases, unverified "done"), then builds a prompt that closes each gap. Ask "why?" to see the analysis.
@@ -31,10 +162,9 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 - 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Facts only you have (like an error message) are asked for, never guessed.
 - 🛡️ **Injection-safe and secret-safe:** pasted logs, emails and other third-party text are wrapped in tags with a "this is data" guard that stays in the prompt when it runs, and AI-directed lines are removed by default, which reduces the risk of hidden instructions being obeyed. Secrets are referred to by name and never copied into prompts. Your own `CLAUDE.md` / `AGENTS.md` rules keep applying.
 - 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, DALL·E, Stable Diffusion…) when you name a target.
-- 🌍 **Works everywhere:** one `SKILL.md` in the open Agent Skills format, plus plugin manifests for Claude Code, Codex and Gemini CLI.
 - 🪶 **Zero dependencies:** the skill is pure instructions: no scripts, API keys or network access of its own. (When you approve a prompt, the agent runs it with its normal tools and permissions.)
 
-## How it works
+### How it works
 
 ```
 rough prompt ──► silent audit ──► improved prompt (v1) ──► Run it / Modify it / Cancel
@@ -84,111 +214,7 @@ rough prompt ──► silent audit ──► improved prompt (v1) ──► Run
 
 > **Prompt Enhancer:** writes the 600-word post exactly as v2 specifies.
 
-## Installation
-
-Pick the tool you use. Every option installs the same skill from [`skills/prompt-enhancer/`](skills/prompt-enhancer/).
-
-> [!TIP]
-> **Install it globally (user-level).** A prompt enhancer is useful everywhere, not just in one repo. A global install makes it available in every project and every new session, with nothing to set up per repo. The commands below install globally unless noted. Use a project-level install only if you want to share the skill with a team through the repo.
-
-### Claude Code (plugin, recommended)
-
-Inside Claude Code:
-
-```
-/plugin marketplace add sohail-mohabbatali/prompt-enhancer
-/plugin install prompt-enhancer@prompt-enhancer-marketplace
-```
-
-On Claude Code 2.1.275 or later you can do it in one step:
-
-```
-/plugin install prompt-enhancer --marketplace sohail-mohabbatali/prompt-enhancer
-```
-
-Or from your terminal:
-
-```bash
-claude plugin marketplace add sohail-mohabbatali/prompt-enhancer
-```
-
-```bash
-claude plugin install prompt-enhancer@prompt-enhancer-marketplace --scope user
-```
-
-`user` is the default scope and makes the plugin available in every project. (`project` and `local` limit it to one repo.)
-
-### Claude apps (claude.ai / desktop)
-
-Download `prompt-enhancer.skill` from the [latest release](https://github.com/sohail-mohabbatali/prompt-enhancer/releases/latest) and upload it where your Claude app lets you add skills (requires a plan or org that allows custom skills).
-
-### OpenAI Codex
-
-Add this repository as a plugin marketplace, then install the plugin:
-
-```bash
-codex plugin marketplace add sohail-mohabbatali/prompt-enhancer
-```
-
-```bash
-codex plugin add prompt-enhancer@prompt-enhancer-marketplace
-```
-
-You can also install it from the Plugins directory in the Codex / ChatGPT desktop app after adding the marketplace.
-
-Skill-only alternative (no plugin):
-
-```bash
-tmp=$(mktemp -d) && git clone --depth 1 https://github.com/sohail-mohabbatali/prompt-enhancer.git "$tmp" && mkdir -p ~/.agents/skills && cp -R "$tmp/skills/prompt-enhancer" ~/.agents/skills/ && rm -rf "$tmp"
-```
-
-In the Codex CLI, type `$prompt-enhancer` (or `$` / `/skills` to pick it) to invoke it explicitly.
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/sohail-mohabbatali/prompt-enhancer
-```
-
-### Cursor
-
-Copy `skills/prompt-enhancer/` into `~/.cursor/skills/` so it works in all projects (recommended), or into a project's `.cursor/skills/` folder for that project only. Cursor's skills docs (now published as Grok Build docs) say it also loads skills from `.agents/skills/`, `~/.agents/skills/` and `~/.claude/skills/`, so a [manual](#manual-install) Codex or Claude Code install is picked up too. A Claude Code *plugin* install is not, because plugins live elsewhere.
-
-### Any agent (skills CLI)
-
-The [`skills` CLI](https://github.com/vercel-labs/skills) installs into most agents that support Agent Skills:
-
-```bash
-npx skills add sohail-mohabbatali/prompt-enhancer -g
-```
-
-`-g` installs it globally. Without it, the skills CLI installs into the current project only.
-
-### Manual install
-
-Copy the `skills/prompt-enhancer/` folder into your agent's user-level skills directory (so it works in every project) and restart the agent:
-
-| Agent | User-level skills directory |
-|---|---|
-| Claude Code | `~/.claude/skills/` |
-| OpenAI Codex | `~/.agents/skills/` |
-| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` |
-| Cursor | `~/.cursor/skills/` (or `.cursor/skills/` per project) |
-
-Skill locations can change between versions. If the skill doesn't show up, check your tool's skills documentation.
-
-### ChatGPT, Gemini web, Copilot, Perplexity and other chat apps
-
-These apps can't load skills, so use the paste-in instructions in [`chat-versions/chatgpt-gemini.md`](chat-versions/chatgpt-gemini.md): a compact version for custom-instruction fields and a full version for Custom GPTs, Gemini Gems and Claude Projects. For agents that read `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, use [`chat-versions/AGENTS-snippet.md`](chat-versions/AGENTS-snippet.md).
-
-### Updating
-
-- **Claude Code:** third-party marketplaces don't auto-update by default. From your terminal run `claude plugin marketplace update prompt-enhancer-marketplace`, then `claude plugin update prompt-enhancer@prompt-enhancer-marketplace` (or turn on auto-update for this marketplace in `/plugin`).
-- **Codex:** `codex plugin marketplace upgrade prompt-enhancer-marketplace`, then `codex plugin add prompt-enhancer@prompt-enhancer-marketplace` to install the new version.
-- **Gemini CLI:** `gemini extensions update prompt-enhancer`.
-- **Manual / skills CLI installs:** copy the folder again, or run `npx skills update`.
-
-## Usage
+### Usage
 
 The skill activates only when you ask for prompt improvement; all other messages are answered normally.
 
@@ -201,7 +227,7 @@ The skill activates only when you ask for prompt improvement; all other messages
 | `enhance for Claude: <prompt>` / `…for Midjourney: …` | Formats the prompt for that model |
 | `why?` / `show the analysis` (during the loop) | Shows the hidden audit: weaknesses, scores and failure modes |
 | `enhance: <prompt>, give me 3 options` | Shows variants A/B/C to choose from |
-| `/prompt-enhancer:prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (plugin install) |
+| `/prompt-genie:prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (plugin install). Plugin skills are always shown as `plugin:skill`. |
 | `/prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (manual install in `~/.claude/skills/`) |
 | `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex (skill install). For a Codex plugin install, type `$` or run `/skills` and pick Prompt Enhancer, or just start with `enhance:` |
 
@@ -211,32 +237,12 @@ During the loop, reply with:
 - **Any feedback** (`make it shorter`, `audience is beginners`, `add an example`) to get the next version. A "yes, but…" with changes also counts as feedback, so you always see the final version before it runs.
 - **`cancel`** (or `3`) to stop and keep the prompt for copying.
 
-## Project structure
+### Chat apps and AGENTS.md
 
-```
-prompt-enhancer/
-├── skills/
-│   └── prompt-enhancer/
-│       ├── SKILL.md                 # The skill: workflow, loop and output format
-│       └── references/
-│           ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
-│           └── model-tips.md        # Per-model formatting tips, loaded on demand
-├── .claude-plugin/
-│   ├── plugin.json                  # Claude Code plugin manifest
-│   └── marketplace.json             # Lets this repo act as a Claude Code marketplace
-├── .agents/plugins/marketplace.json # Codex marketplace entry
-├── plugin.json                      # Portable Agent Plugins / Codex manifest
-├── gemini-extension.json            # Gemini CLI extension manifest
-├── chat-versions/
-│   ├── chatgpt-gemini.md            # Paste-in versions for chat apps
-│   └── AGENTS-snippet.md            # Snippet for AGENTS.md / CLAUDE.md / GEMINI.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── PUBLISHING.md                    # Release and listing checklist
-└── LICENSE
-```
+- [`chat-versions/prompt-enhancer/chatgpt-gemini.md`](chat-versions/prompt-enhancer/chatgpt-gemini.md): a compact version for custom-instruction fields and a full version for Custom GPTs, Gemini Gems and Claude Projects.
+- [`chat-versions/prompt-enhancer/AGENTS-snippet.md`](chat-versions/prompt-enhancer/AGENTS-snippet.md): a snippet for agents that read `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`.
 
-## Customization
+### Customization
 
 Fork the repo and edit [`skills/prompt-enhancer/SKILL.md`](skills/prompt-enhancer/SKILL.md) to change:
 
@@ -244,11 +250,39 @@ Fork the repo and edit [`skills/prompt-enhancer/SKILL.md`](skills/prompt-enhance
 - **Output format:** the "Present it and ask what to do" section.
 - **Model tips:** add or adjust targets in [`references/model-tips.md`](skills/prompt-enhancer/references/model-tips.md).
 
-Keep the frontmatter to `name` and `description` only, so the skill stays portable across agents.
+---
+
+## Project structure
+
+```
+prompt-genie/
+├── skills/                          # One folder per skill
+│   └── prompt-enhancer/
+│       ├── SKILL.md                 # The skill: workflow, loop and output format
+│       └── references/
+│           ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
+│           └── model-tips.md        # Per-model formatting tips, loaded on demand
+├── chat-versions/                   # Paste-in versions, one folder per skill
+│   └── prompt-enhancer/
+│       ├── chatgpt-gemini.md        # For chat apps
+│       └── AGENTS-snippet.md        # For AGENTS.md / CLAUDE.md / GEMINI.md
+├── .claude-plugin/
+│   ├── plugin.json                  # Claude Code plugin manifest
+│   └── marketplace.json             # Makes this repo installable in Claude Code
+├── .agents/plugins/marketplace.json # Makes this repo installable in Codex
+├── plugin.json                      # Portable Agent Plugins / Codex manifest
+├── gemini-extension.json            # Gemini CLI extension manifest
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── PUBLISHING.md                    # Release and listing checklist
+└── LICENSE
+```
+
+Every folder in `skills/` is picked up automatically by Claude Code, Codex and Gemini CLI. Keep each skill's frontmatter to `name` and `description` only, so it stays portable across agents.
 
 ## Contributing
 
-Contributions are welcome: new model tips, better examples, translations or bug reports where the skill misbehaves. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome: new skill ideas, model tips, better examples, translations or bug reports where a skill misbehaves. See [CONTRIBUTING.md](CONTRIBUTING.md), which also explains how to add a new skill.
 
 ## Changelog
 

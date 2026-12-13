@@ -1,11 +1,11 @@
 {
-  "name": "prompt-enhancer-marketplace",
+  "name": "prompt-genie",
   "interface": {
-    "displayName": "Prompt Enhancer"
+    "displayName": "Prompt Genie"
   },
   "plugins": [
     {
-      "name": "prompt-enhancer",
+      "name": "prompt-genie",
       "source": {
         "source": "local",
         "path": "./"

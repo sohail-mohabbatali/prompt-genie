@@ -19,7 +19,7 @@ rough prompt ──► silent audit ──► improved prompt (v1) ──► Run
 
 The user sees only the improved prompt, a few bullets and the choice. The analysis behind it stays internal unless they ask for it.
 
-If the skill is invoked with no rough prompt (just `/prompt-enhancer` or `$prompt-enhancer`), ask the user for the prompt or notes they want improved, and nothing else.
+If the skill is invoked with no rough prompt (just `/prompt-genie:prompt-enhancer`, `/prompt-enhancer` or `$prompt-enhancer`), ask the user for the prompt or notes they want improved, and nothing else.
 
 ## Ground rules
 

@@ -5,8 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
+The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhancer is its first skill; its behavior is unchanged.
+
 ### Changed
-- README recommends a global (user-level) install so the skill works in every project and session; the skills CLI command now uses `-g`.
+- **Breaking:** the plugin is renamed from `prompt-enhancer` to `prompt-genie`, and the repository moves to `sohail-mohabbatali/prompt-genie`. Install with `prompt-genie@prompt-genie`; the skill is invoked as `/prompt-genie:prompt-enhancer` in Claude Code. Existing v1.x installs must be removed and reinstalled (see the README's upgrade section).
+- The marketplace index in the repo is renamed to `prompt-genie`. It only makes the repo installable from GitHub; there is no separate store.
+- Chat-app and `AGENTS.md` versions moved to `chat-versions/prompt-enhancer/`, so each skill gets its own folder.
+- README reorganized around the collection, with a skills table, a per-skill section, a global (user-level) install recommendation and `-g` for the skills CLI.
+- PUBLISHING builds one `.skill` bundle per skill; CONTRIBUTING explains how to add a new skill.
 
 ## [1.1.0] - 2026-12-13
 
@@ -56,6 +64,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Plugin manifests for Claude Code (with a marketplace), OpenAI Codex and Gemini CLI.
 - Paste-in versions for ChatGPT, Gemini web and other chat apps, plus an `AGENTS.md` snippet.
 
-[Unreleased]: https://github.com/sohail-mohabbatali/prompt-enhancer/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/sohail-mohabbatali/prompt-enhancer/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/sohail-mohabbatali/prompt-enhancer/releases/tag/v1.0.0
+[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/releases/tag/v1.0.0

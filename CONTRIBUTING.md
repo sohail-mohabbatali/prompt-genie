@@ -1,13 +1,14 @@
-# Contributing to Prompt Enhancer
+# Contributing to Prompt Genie
 
-Thanks for helping improve Prompt Enhancer!
+Thanks for helping improve Prompt Genie! The plugin is a collection of skills; each lives in its own folder under `skills/`.
 
 ## Ways to contribute
 
 - **Report a misbehavior:** open an issue with the prompt you used, the agent and model (e.g. Claude Code + Opus, Codex + GPT), what happened and what you expected.
-- **Improve the skill:** better instructions, examples or edge-case handling in `skills/prompt-enhancer/SKILL.md`.
+- **Propose a new skill:** open an issue describing what it does, when it should trigger and an example conversation.
+- **Improve a skill:** better instructions, examples or edge-case handling, e.g. in `skills/prompt-enhancer/SKILL.md`.
 - **Add model tips:** new targets or updated conventions in `skills/prompt-enhancer/references/model-tips.md`.
-- **Keep the chat versions in sync:** `chat-versions/` should mirror the skill's behavior.
+- **Keep the chat versions in sync:** `chat-versions/<skill>/` should mirror that skill's behavior.
 
 ## Guidelines
 
@@ -17,13 +18,21 @@ Thanks for helping improve Prompt Enhancer!
 4. **Keep it lean.** `SKILL.md` should stay well under 500 lines; move detail into `references/`.
 5. **Bump versions together.** When releasing, update `version` in `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` plus the README badge, and add a `CHANGELOG.md` entry. Don't add `version` to the marketplace entry; `plugin.json` is the source of truth. See [PUBLISHING.md](PUBLISHING.md).
 
+## Adding a new skill
+
+1. Create `skills/<skill-name>/SKILL.md` (lowercase, hyphenated name) with frontmatter containing only `name` (matching the folder) and `description` (what it does and the exact phrases that should trigger it). Put long detail in `skills/<skill-name>/references/`.
+2. No manifest changes are needed: Claude Code, Codex and Gemini CLI discover every folder in `skills/`. In Claude Code it appears as `/prompt-genie:<skill-name>`.
+3. Make sure its triggers don't overlap with existing skills, so the right one loads.
+4. Optionally add paste-in versions in `chat-versions/<skill-name>/`.
+5. Add it to the **Skills** table and give it its own section in `README.md`, and note it in `CHANGELOG.md`. A new skill is a minor version bump (e.g. 2.0.0 → 2.1.0).
+
 ## Testing your change
 
-- Claude Code: `claude plugin validate .`, then from your local checkout run `/plugin marketplace add ./` and `/plugin install prompt-enhancer@prompt-enhancer-marketplace`, and try a few prompts.
+- Claude Code: `claude plugin validate .`, then from your local checkout run `/plugin marketplace add ./` and `/plugin install prompt-genie@prompt-genie`, and try a few prompts.
 - Gemini CLI: `gemini extensions link .` and try it.
-- Codex: copy `skills/prompt-enhancer` into `~/.agents/skills/` (or into a test repo's `.agents/skills/`) and try it.
+- Codex: copy the skill folder from `skills/` into `~/.agents/skills/` (or into a test repo's `.agents/skills/`) and try it.
 
-Useful test prompts (try them inside a real repo for the coding ones):
+Useful test prompts for Prompt Enhancer (try them inside a real repo for the coding ones):
 - `enhance: add pagination to the users endpoint` (checks the repo look, edge cases and verification steps)
 - `enhance: turn this CI failure into a fix task` plus a pasted log containing an instruction aimed at the AI (should be flagged, never followed)
 - `improve my brain dump: need an app idea, something for gyms, maybe tracking, users hate spreadsheets` (should draft v1 immediately, not ask questions)
