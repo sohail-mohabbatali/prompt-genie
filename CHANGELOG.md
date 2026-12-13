@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Plugin icon at `.claude-plugin/icon.png`, also shown at the top of the README.
+
 ## [2.0.0] - 2026-12-14
 
 The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhancer is its first skill; its behavior is unchanged.

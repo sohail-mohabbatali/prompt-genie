@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🧞 Prompt Genie
+<img src=".claude-plugin/icon.png" alt="Prompt Genie icon" width="128" height="128">
+
+# Prompt Genie
 
 **A growing collection of prompt skills for coding agents and chat apps.**
 
