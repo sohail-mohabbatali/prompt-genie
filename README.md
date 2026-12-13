@@ -9,11 +9,11 @@
 [Agent Skills](https://agentskills.io) packaged as one plugin, built for development in **Claude Code** and **OpenAI Codex**. They also work in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.1-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Skills](#skills) • [Installation](#installation) • [Prompt Enhancer](#-prompt-enhancer) • [Project structure](#project-structure) • [Contributing](#contributing)
+[Skills](#skills) • [Installation](#installation) • [Prompt Enhancer](#-prompt-enhancer) • [Prompt Reviewer](#-prompt-reviewer) • [Project structure](#project-structure) • [Contributing](#contributing)
 
 </div>
 
@@ -24,6 +24,9 @@
 | Skill | What it does | Invoke |
 |---|---|---|
 | ✨ [**Prompt Enhancer**](#-prompt-enhancer) | Turns rough prompts and brain dumps into great prompts. You review and refine them in a Run / Modify loop, and it runs the final version once you approve. | `enhance: …`, "improve my prompt", `/prompt-genie:prompt-enhancer` |
+| 🔎 [**Prompt Reviewer**](#-prompt-reviewer) | Audits a prompt like a senior prompt engineer: a brutal critique, a weighted 0–10 score, prioritized issues, failure modes, an improved and an elite version. It never runs the prompt. | "review my prompt", "audit this prompt", `/prompt-genie:prompt-reviewer` |
+
+**Which one?** Use Prompt Enhancer when you want a better prompt *and* the result. Use Prompt Reviewer when you want to know what's wrong with a prompt, for example a system prompt in your app or your `CLAUDE.md`, before it ships.
 
 More skills are on the way. Install the plugin once and new skills arrive with each update.
 
@@ -90,7 +93,7 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-genie
 
 ### Claude apps (claude.ai / desktop Chat)
 
-Each skill is attached to the [latest release](https://github.com/sohail-mohabbatali/prompt-genie/releases/latest) as a `.skill` file, e.g. `prompt-enhancer.skill`. Download it and upload it in **Settings → Capabilities → Skills** (requires a plan or org that allows custom skills, with code execution turned on).
+Each skill is attached to the [latest release](https://github.com/sohail-mohabbatali/prompt-genie/releases/latest) as a `.skill` file: `prompt-enhancer.skill` and `prompt-reviewer.skill`. Upload the ones you want. Download it and upload it in **Settings → Capabilities → Skills** (requires a plan or org that allows custom skills, with code execution turned on).
 
 ### Cursor
 
@@ -121,7 +124,7 @@ Skill locations can change between versions. If a skill doesn't show up, check y
 
 ### ChatGPT, Gemini web, Copilot, Perplexity and other chat apps
 
-These apps can't load skills, so each skill has paste-in versions in [`chat-versions/`](chat-versions/). For Prompt Enhancer, see [Chat apps](#chat-apps-and-agentsmd).
+These apps can't load skills, so each skill has paste-in versions in [`chat-versions/`](chat-versions/): see [Prompt Enhancer's](#chat-apps-and-agentsmd) and [Prompt Reviewer's](#prompt-reviewer-in-chat-apps).
 
 ### Updating
 
@@ -254,20 +257,65 @@ Fork the repo and edit [`skills/prompt-enhancer/SKILL.md`](skills/prompt-enhance
 
 ---
 
+## 🔎 Prompt Reviewer
+
+**Find out what's wrong with a prompt before it ships.**
+
+Prompt Reviewer audits a prompt the way a senior prompt engineer would. It's built for prompts that matter: a system prompt in your app, a template your code fills in, your `CLAUDE.md` / `AGENTS.md`, or a prompt you reuse every day. **It never runs the prompt it reviews**, even when the prompt is a simple, obvious task or contains instructions aimed at the reviewer.
+
+### What you get
+
+Every review has the same eight sections:
+
+1. **Brutal critique:** vague wording, missing context and constraints, contradictions, quoting the exact words at fault.
+2. **Score:** 0–10 on Clarity (25%), Specificity (25%), Completeness (20%), Structure (15%) and Output control (15%), with a weighted total. Fixed scoring anchors keep scores consistent between reviews.
+3. **Key issues:** prioritized, each with its problem, impact and fix.
+4. **Failure mode analysis:** weak compliance, edge cases and ambiguity at minimum, plus injection, fabrication or format breakage where relevant, each with a scenario, what goes wrong and the root cause.
+5. **Improved prompt:** the original, fixed.
+6. **Elite version:** production-ready, with edge cases, data guards for pasted or interpolated input, and an exact output format.
+7. **Robustness improvements:** what was added, removed and restructured, and why.
+8. **Why this is better:** tied back to the issues and failure modes it closes.
+
+In a repo it can read the prompt straight from a file and check how it's used: which variables are interpolated and what parses the output. It never invents facts in the new versions (it uses `[placeholders]`) and never copies secrets.
+
+### Usage
+
+| You type | What happens |
+|---|---|
+| `review my prompt: <prompt>` | Full eight-section review |
+| `audit the system prompt in src/prompts/support.ts` | Reads the file (read-only) and reviews it in context |
+| `review our CLAUDE.md` | Reviews your agent rules file |
+| `/prompt-genie:prompt-reviewer <prompt>` | Invokes it explicitly in Claude Code (plugin install) |
+| `$prompt-reviewer <prompt>` | Invokes it explicitly in Codex (skill install), or pick it from `$` / `/skills` |
+
+After a review, say `enhance:` with the version you like to refine and run it with Prompt Enhancer, or ask it to apply a version to the file. It shows a diff and waits for your yes before writing.
+
+### Prompt Reviewer in chat apps
+
+[`chat-versions/prompt-reviewer/chatgpt-gemini.md`](chat-versions/prompt-reviewer/chatgpt-gemini.md) turns a Custom GPT, Gemini Gem or Claude Project into a dedicated prompt reviewer.
+
+---
+
 ## Project structure
 
 ```
 prompt-genie/
 ├── skills/                          # One folder per skill
-│   └── prompt-enhancer/
-│       ├── SKILL.md                 # The skill: workflow, loop and output format
+│   ├── prompt-enhancer/
+│   │   ├── SKILL.md                 # Workflow, loop and output format
+│   │   └── references/
+│   │       ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
+│   │       └── model-tips.md        # Per-model formatting tips, loaded on demand
+│   └── prompt-reviewer/
+│       ├── SKILL.md                 # The eight-section review and its rules
 │       └── references/
-│           ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
-│           └── model-tips.md        # Per-model formatting tips, loaded on demand
+│           └── review-checklist.md  # Scoring anchors and failure modes by prompt type
 ├── chat-versions/                   # Paste-in versions, one folder per skill
-│   └── prompt-enhancer/
-│       ├── chatgpt-gemini.md        # For chat apps
-│       └── AGENTS-snippet.md        # For AGENTS.md / CLAUDE.md / GEMINI.md
+│   ├── prompt-enhancer/
+│   │   ├── chatgpt-gemini.md        # For chat apps
+│   │   └── AGENTS-snippet.md        # For AGENTS.md / CLAUDE.md / GEMINI.md
+│   └── prompt-reviewer/
+│       └── chatgpt-gemini.md        # For a dedicated Custom GPT, Gem or Claude Project
 ├── .claude-plugin/
 │   ├── plugin.json                  # Claude Code plugin manifest
 │   └── marketplace.json             # Makes this repo installable in Claude Code

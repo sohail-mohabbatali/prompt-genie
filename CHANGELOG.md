@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-14
+
+### Added
+- **Prompt Reviewer**, the plugin's second skill (`/prompt-genie:prompt-reviewer`, "review my prompt"). It audits a prompt in eight fixed sections: brutal critique, a weighted 0–10 score (Clarity 25%, Specificity 25%, Completeness 20%, Structure 15%, Output control 15%), prioritized issues, failure mode analysis, an improved version, an elite production-ready version, robustness improvements and why it's better. It never runs the prompt it reviews, treats it as data, and reports instructions hidden in it as findings. Scoring anchors and failure-mode catalogs for chat, coding-agent and in-app prompts live in `references/review-checklist.md`.
+- Paste-in version of Prompt Reviewer for a Custom GPT, Gemini Gem or Claude Project.
+
+### Changed
+- Prompt Enhancer's description sends critique and scoring requests to Prompt Reviewer.
+
 ## [2.0.1] - 2026-12-14
 
 ### Changed
@@ -72,7 +81,8 @@ The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhanc
 - Plugin manifests for Claude Code (with a marketplace), OpenAI Codex and Gemini CLI.
 - Paste-in versions for ChatGPT, Gemini web and other chat apps, plus an `AGENTS.md` snippet.
 
-[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.0.0...v1.1.0
