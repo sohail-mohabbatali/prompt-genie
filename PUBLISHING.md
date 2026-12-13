@@ -36,16 +36,9 @@ The repository must be **public**. Set its About section:
 | Channel | What to do | Reach |
 |---|---|---|
 | **GitHub (this repo)** | Nothing extra: `.claude-plugin/marketplace.json` makes the repo installable with `/plugin install prompt-genie --marketplace sohail-mohabbatali/prompt-genie`. | Claude Code users |
-| **Anthropic's official plugin directory** | Submit through the plugin directory submission form linked from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official). Add a square icon first (below). | Largest Claude audience |
+| **Anthropic's Claude plugin directory** | Submit at [claude.ai/directory/manage](https://claude.ai/directory/manage) → **Submit new** → **Plugin bundle**, with source `sohail-mohabbatali/prompt-genie` and branch `main` (needs a paid Claude plan and your GitHub account connected on claude.ai). Not by pull request: the official repo doesn't monitor PRs. Automated checks and a security scan run on every version, and a person reviews the first listing. After it's listed, pushes to `main` are picked up, but only when the `version` changes. The plugin name can't change after publishing. | Largest Claude audience |
 | **Gemini CLI extension gallery** | Automatic: a public repo with the `gemini-cli-extension` topic and `gemini-extension.json` at the root is indexed daily. | Gemini CLI users |
 | **Codex plugins** | `.agents/plugins/marketplace.json` lets users run `codex plugin marketplace add sohail-mohabbatali/prompt-genie` and `codex plugin add prompt-genie@prompt-genie`. For the official OpenAI directory, follow OpenAI's plugin submission guide. | Codex / ChatGPT desktop users |
 | **skills.sh** | Discovered through installs of `npx skills add sohail-mohabbatali/prompt-genie -g`; share that command. | Cross-agent |
 | **Community lists** | Open PRs to "awesome" lists for Claude Code plugins, Agent Skills, Codex and Cursor skills. | Discovery |
 | **Custom GPT / Gemini Gem** | Optional: publish a public Custom GPT or Gem using `chat-versions/prompt-enhancer/chatgpt-gemini.md`. | Non-developer users |
-
-## 4. Before submitting to directories
-
-- [ ] Add a square icon (512–2048 px PNG, under 2 MB) at `.claude-plugin/icon.png`. The Claude directory may use the first icon it sees permanently, so add it before the first submission.
-- [ ] `claude plugin validate .` passes.
-- [ ] Install from GitHub in Claude Code, Codex and Gemini CLI and run the test prompts in `CONTRIBUTING.md`.
-- [ ] Versions match in `.claude-plugin/plugin.json`, `plugin.json`, `gemini-extension.json` and the README badge. (The marketplace entry deliberately has no `version`; `plugin.json` is the source of truth.)
