@@ -1,7 +1,7 @@
 {
   "name": "prompt-enhancer",
   "displayName": "Prompt Enhancer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
   "author": {
     "name": "Sohail Mohabbat Ali",

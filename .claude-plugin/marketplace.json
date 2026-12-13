@@ -10,7 +10,6 @@
       "name": "prompt-enhancer",
       "source": "./",
       "description": "Turns rough prompts and brain dumps into clear, structured prompts, refines them with you in a Run / Modify loop, and runs the final version once you approve it.",
-      "version": "1.0.0",
       "category": "productivity",
       "tags": ["prompt-engineering", "productivity", "writing"]
     }

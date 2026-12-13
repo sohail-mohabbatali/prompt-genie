@@ -4,10 +4,10 @@
 
 **Turn rough prompts and brain dumps into great prompts. Review them, refine them, then run them.**
 
-An [Agent Skill](https://agentskills.io) and plugin that works in **Claude Code**, **Claude apps**, **OpenAI Codex**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
+An [Agent Skill](https://agentskills.io) and plugin built for development in **Claude Code** and **OpenAI Codex**. It also works in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -24,9 +24,11 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 ## Features
 
 - 🪄 **Rewrites rough input** (one-liners, vague ideas, messy brain dumps) into clear, structured prompts.
+- 🔍 **Silent audit:** before drafting, it critiques your prompt and runs a failure-mode analysis (partial work, made-up facts, ambiguity, scope creep, edge cases, unverified "done"), then builds a prompt that closes each gap. Ask "why?" to see the analysis.
+- 🛠️ **Made for coding agents:** in Claude Code and Codex it takes a quick read-only look at your repo, so prompts use your real files, stack and test commands. Coding prompts follow an investigate → plan → implement → verify structure with acceptance criteria and scope guardrails.
 - 🔁 **Interactive review loop:** every version ends with **Run it / Modify it / Cancel**. Give feedback and get v2, v3… until you're happy.
-- ▶️ **Runs on approval:** once you say "run it", the agent carries out the final prompt in the same conversation.
-- 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses.
+- ▶️ **Runs on approval:** once you say "run it", the agent carries out the final prompt in the same session, including the verification commands.
+- 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Instructions hidden in pasted logs or emails are treated as data, not obeyed.
 - 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, DALL·E, Stable Diffusion…) when you name a target.
 - 🌍 **Works everywhere:** one `SKILL.md` in the open Agent Skills format, plus plugin manifests for Claude Code, Codex and Gemini CLI.
 - 🪶 **Zero dependencies:** pure instructions, with no scripts, API keys or network access.
@@ -34,13 +36,13 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 ## How it works
 
 ```
-rough prompt ──► improved prompt (v1) ──► Run it / Modify it / Cancel
-                        ▲                          │
-                        │    Modify + your feedback │
-                        └──────────────────────────┤
-                                                   │ Run it
-                                                   ▼
-                                  agent executes the approved prompt
+rough prompt ──► silent audit ──► improved prompt (v1) ──► Run it / Modify it / Cancel
+                                          ▲                          │
+                                          │   Modify + your feedback │
+                                          └──────────────────────────┤
+                                                                     │ Run it
+                                                                     ▼
+                                                    agent executes the approved prompt
 ```
 
 ### Example
@@ -112,19 +114,25 @@ Download `prompt-enhancer.skill` from the [latest release](https://github.com/so
 
 ### OpenAI Codex
 
-Add this repository as a plugin marketplace, then install **Prompt Enhancer** from the Plugins directory in the Codex / ChatGPT desktop app:
+Add this repository as a plugin marketplace, then install the plugin:
 
 ```bash
 codex plugin marketplace add sohail-mohabbatali/prompt-enhancer
 ```
 
-Skill-only alternative for the Codex CLI:
-
 ```bash
-git clone https://github.com/sohail-mohabbatali/prompt-enhancer.git /tmp/prompt-enhancer && mkdir -p ~/.agents/skills && cp -R /tmp/prompt-enhancer/skills/prompt-enhancer ~/.agents/skills/
+codex plugin add prompt-enhancer@prompt-enhancer-marketplace
 ```
 
-In the Codex CLI, type `$` or run `/skills` to pick it explicitly.
+You can also install it from the Plugins directory in the Codex / ChatGPT desktop app after adding the marketplace.
+
+Skill-only alternative (no plugin):
+
+```bash
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/sohail-mohabbatali/prompt-enhancer.git "$tmp" && mkdir -p ~/.agents/skills && cp -R "$tmp/skills/prompt-enhancer" ~/.agents/skills/
+```
+
+In the Codex CLI, type `$prompt-enhancer` (or `$` / `/skills` to pick it) to invoke it explicitly.
 
 ### Gemini CLI
 
@@ -134,7 +142,7 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-enhancer
 
 ### Cursor
 
-Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder. Cursor also loads skills from `~/.claude/skills/` and `~/.codex/skills/`, so a Claude Code install is picked up as well.
+Copy `skills/prompt-enhancer/` into your project's `.cursor/skills/` folder. Cursor's docs say it also loads skills from `~/.claude/skills/`, so a [manual](#manual-install) Claude Code install there is picked up too (a Claude Code *plugin* install is not, because plugins live elsewhere).
 
 ### Any agent (skills CLI)
 
@@ -170,14 +178,18 @@ The skill activates only when you ask for prompt improvement; all other messages
 | `enhance: <rough prompt>` | Suggests an improved prompt and asks Run / Modify / Cancel |
 | `improve my prompt: <prompt>` | Same |
 | `improve my brain dump: <messy notes>` | Extracts your intent and builds a structured prompt |
+| `enhance: fix the login bug where users get logged out randomly` | In Claude Code / Codex: checks your repo read-only, then drafts a prompt with real files, root-cause steps, a regression test and verify commands |
 | `enhance for Claude: <prompt>` / `…for Midjourney: …` | Formats the prompt for that model |
+| `why?` / `show the analysis` (during the loop) | Shows the hidden audit: weaknesses, scores and failure modes |
 | `enhance: <prompt>, give me 3 options` | Shows variants A/B/C to choose from |
-| `/prompt-enhancer:prompt-enhancer` | Runs it explicitly in Claude Code (plugin install) |
+| `/prompt-enhancer:prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (plugin install) |
+| `/prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (manual install in `~/.claude/skills/`) |
+| `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex |
 
 During the loop, reply with:
 
 - **`run it`** (or `1`, `yes`, `go`) to execute the latest version.
-- **Any feedback** (`make it shorter`, `audience is beginners`, `add an example`) to get the next version.
+- **Any feedback** (`make it shorter`, `audience is beginners`, `add an example`) to get the next version. A "yes, but…" with changes also counts as feedback, so you always see the final version before it runs.
 - **`cancel`** (or `3`) to stop and keep the prompt for copying.
 
 ## Project structure
@@ -188,6 +200,7 @@ prompt-enhancer/
 │   └── prompt-enhancer/
 │       ├── SKILL.md                 # The skill: workflow, loop and output format
 │       └── references/
+│           ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
 │           └── model-tips.md        # Per-model formatting tips, loaded on demand
 ├── .claude-plugin/
 │   ├── plugin.json                  # Claude Code plugin manifest
