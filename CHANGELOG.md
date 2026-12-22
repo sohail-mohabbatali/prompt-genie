@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-22
+
+### Added
+- **Goal Writer**, the plugin's third skill (`/prompt-genie:goal-writer`, "goal: …", "make this a goal"). It turns a rough prompt or brain dump into one ready-to-paste `/goal` command for Claude Code or Codex, with an end state, proof shown in the conversation, guardrails, a scope and a stop limit. It looks at the repo first, asks at most three questions and only when the answer would change the goal, and points to a better option when a goal doesn't fit. It never starts the goal. How each agent judges goals, and finish lines by type of work, live in `references/goal-mechanics.md`.
+- Paste-in version of Goal Writer for a Custom GPT, Gemini Gem or Claude Project.
+
+### Changed
+- Prompt Enhancer's and Prompt Reviewer's descriptions send `/goal` requests to Goal Writer.
+
 ## [2.1.0] - 2026-12-14
 
 ### Added
@@ -81,7 +90,8 @@ The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhanc
 - Plugin manifests for Claude Code (with a marketplace), OpenAI Codex and Gemini CLI.
 - Paste-in versions for ChatGPT, Gemini web and other chat apps, plus an `AGENTS.md` snippet.
 
-[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v1.1.0...v2.0.0

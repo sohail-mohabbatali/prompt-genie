@@ -1,6 +1,6 @@
 ---
 name: prompt-reviewer
-description: Use when the user says "review my prompt", "review this prompt", "audit this prompt", "critique / score / rate my prompt", "/prompt-reviewer" or "$prompt-reviewer", or asks for a critique of a system prompt, CLAUDE.md / AGENTS.md or a prompt in their code (e.g. "review the prompt in src/prompts/summarize.ts"). A strict prompt auditor that never runs the prompt it reviews. It gives a brutal critique, a weighted 0–10 score, prioritized issues, a failure-mode analysis, an improved version and a production-ready elite version, and explains why they are better. Not for improving a prompt and then running it (that's Prompt Enhancer, "enhance:"), and not for ordinary requests.
+description: Use when the user says "review my prompt", "review this prompt", "audit this prompt", "critique / score / rate my prompt", "/prompt-reviewer" or "$prompt-reviewer", or asks for a critique of a system prompt, CLAUDE.md / AGENTS.md or a prompt in their code (e.g. "review the prompt in src/prompts/summarize.ts"). A strict prompt auditor that never runs the prompt it reviews. It gives a brutal critique, a weighted 0–10 score, prioritized issues, a failure-mode analysis, an improved version and a production-ready elite version, and explains why they are better. Not for improving a prompt and then running it (that's Prompt Enhancer, "enhance:"), not for reviewing a /goal command (that's Goal Writer, "goal:"), and not for ordinary requests.
 ---
 
 # Prompt Reviewer

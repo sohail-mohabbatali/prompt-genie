@@ -45,6 +45,14 @@ Useful test prompts for Prompt Reviewer:
 - `review the system prompt in <a file in your repo>` (reads the file, treats `{{variables}}` as intentional, checks how its output is parsed)
 - Check the weighted total in section 2 adds up.
 
+Useful test prompts for Goal Writer (try them inside a real repo):
+- `goal: migrate all our tests from jest to vitest` (uses the repo's real commands, no questions, one line, never starts the migration)
+- `goal: make the app faster` (asks at most three questions, once, each with a suggested answer)
+- `goal: fix the typo in the README title` (says a goal is overkill and points to a normal prompt)
+- `goal: get all tests passing` (must not assume they fail: it says it can't tell, then asks what is failing or records the starting state first)
+- a full Prompt Enhancer prompt that starts with `Goal:` pasted on its own (must be carried out, not turned into a `/goal`)
+- `fix this goal, it never ended: /goal make the code cleaner` (names the cause, then rewrites it)
+
 ## Pull requests
 
 1. Fork the repo and create a branch: `git checkout -b feat/my-change`.

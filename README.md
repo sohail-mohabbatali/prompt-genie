@@ -9,11 +9,11 @@
 [Agent Skills](https://agentskills.io) packaged as one plugin, built for development in **Claude Code** and **OpenAI Codex**. They also work in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Skills](#skills) • [Installation](#installation) • [Prompt Enhancer](#-prompt-enhancer) • [Prompt Reviewer](#-prompt-reviewer) • [Project structure](#project-structure) • [Contributing](#contributing)
+[Skills](#skills) • [Installation](#installation) • [Prompt Enhancer](#-prompt-enhancer) • [Prompt Reviewer](#-prompt-reviewer) • [Goal Writer](#-goal-writer) • [Project structure](#project-structure) • [Contributing](#contributing)
 
 </div>
 
@@ -25,8 +25,9 @@
 |---|---|---|
 | ✨ [**Prompt Enhancer**](#-prompt-enhancer) | Turns rough prompts and brain dumps into great prompts. You review and refine them in a Run / Modify loop, and it runs the final version once you approve. | `enhance: …`, "improve my prompt", `/prompt-genie:prompt-enhancer` |
 | 🔎 [**Prompt Reviewer**](#-prompt-reviewer) | Audits a prompt like a senior prompt engineer: a brutal critique, a weighted 0–10 score, prioritized issues, failure modes, an improved and an elite version. It never runs the prompt. | "review my prompt", "audit this prompt", `/prompt-genie:prompt-reviewer` |
+| 🎯 [**Goal Writer**](#-goal-writer) | Turns rough notes into one ready-to-paste `/goal` command for Claude Code or Codex, with a checkable finish line, visible proof, guardrails and a stop limit. It never starts the goal. | `goal: …`, "make this a goal", `/prompt-genie:goal-writer` |
 
-**Which one?** Use Prompt Enhancer when you want a better prompt *and* the result. Use Prompt Reviewer when you want to know what's wrong with a prompt, for example a system prompt in your app or your `CLAUDE.md`, before it ships.
+**Which one?** Use Prompt Enhancer when you want a better prompt *and* the result. Use Prompt Reviewer when you want to know what's wrong with a prompt, for example a system prompt in your app or your `CLAUDE.md`, before it ships. Use Goal Writer when the job takes many turns and you want the agent to keep going until it's provably done.
 
 More skills are on the way. Install the plugin once and new skills arrive with each update.
 
@@ -93,7 +94,7 @@ gemini extensions install https://github.com/sohail-mohabbatali/prompt-genie
 
 ### Claude apps (claude.ai / desktop Chat)
 
-Each skill is attached to the [latest release](https://github.com/sohail-mohabbatali/prompt-genie/releases/latest) as a `.skill` file: `prompt-enhancer.skill` and `prompt-reviewer.skill`. Upload the ones you want. Download it and upload it in **Settings → Capabilities → Skills** (requires a plan or org that allows custom skills, with code execution turned on).
+Each skill is attached to the [latest release](https://github.com/sohail-mohabbatali/prompt-genie/releases/latest) as a `.skill` file: `prompt-enhancer.skill`, `prompt-reviewer.skill` and `goal-writer.skill`. Upload the ones you want. Download it and upload it in **Settings → Capabilities → Skills** (requires a plan or org that allows custom skills, with code execution turned on).
 
 ### Cursor
 
@@ -124,7 +125,7 @@ Skill locations can change between versions. If a skill doesn't show up, check y
 
 ### ChatGPT, Gemini web, Copilot, Perplexity and other chat apps
 
-These apps can't load skills, so each skill has paste-in versions in [`chat-versions/`](chat-versions/): see [Prompt Enhancer's](#chat-apps-and-agentsmd) and [Prompt Reviewer's](#prompt-reviewer-in-chat-apps).
+These apps can't load skills, so each skill has paste-in versions in [`chat-versions/`](chat-versions/): see [Prompt Enhancer's](#chat-apps-and-agentsmd), [Prompt Reviewer's](#prompt-reviewer-in-chat-apps) and [Goal Writer's](#goal-writer-in-chat-apps).
 
 ### Updating
 
@@ -296,6 +297,52 @@ After a review, say `enhance:` with the version you like to refine and run it wi
 
 ---
 
+## 🎯 Goal Writer
+
+**Turn rough notes into a `/goal` your agent can actually finish.**
+
+`/goal` in Claude Code and Codex keeps the agent working, turn after turn, until a finish line is reached. A vague goal stops too early or never ends. In Claude Code, the model that decides whether it's met sees only the conversation, so proof that nobody printed doesn't count. Goal Writer writes goals with that in mind.
+
+### What it does
+
+- **Checks the fit:** if the job is too small, too open-ended or really a scheduled task, it says so and suggests something better.
+- **Looks before asking:** a quick read-only look at your repo finds the real test and build commands.
+- **Asks only when it matters:** at most three questions, once, each with a suggested answer. Often none.
+- **Writes one command** with an end state, proof shown in the conversation, guardrails against faked success, a scope and a stop limit.
+- **Leaves starting it to you:** you paste the command when you're ready.
+
+### Example
+
+> **You:** `goal: get rid of moment.js, use date-fns, we use it all over the place`
+
+> **Goal Writer:**
+>
+> **Goal (v1)**
+> ```text
+> /goal No file in src/ imports moment, moment is not listed in package.json, and date-fns replaces it with identical date output. Prove it at the end by showing in the conversation: searches for moment imports in src/ and for moment in package.json, both with zero matches, and the final summary lines of npm test, npm run typecheck and npm run build, all passing. Before replacing a format, parse or timezone call that no test covers, add a test that records its current output, and show that test passing before and after the change. Do not skip, delete or loosen existing tests, change displayed date formats, add dependencies other than date-fns, commit or push. While working, run only the affected tests; run the full suite once at the end. Or stop after 25 turns, or sooner if blocked, and report which files are done, which remain and why.
+> ```
+> **Finishes when:** moment is gone, and tests, typecheck and build all pass with their output shown.
+>
+> **Assumptions:** dates must look exactly the same to users; a limit of 25 turns; no commits.
+
+### Usage
+
+| You type | What happens |
+|---|---|
+| `goal: <rough notes>` | Writes a `/goal`, asking first only if the finish line, scope or a key fact is unclear |
+| `turn this brain dump into a goal: <notes>` | Same |
+| `fix this goal, it never ended: /goal …` | Names the cause and rewrites it |
+| `/prompt-genie:goal-writer <notes>` | Invokes it explicitly in Claude Code (plugin install) |
+| `$goal-writer <notes>` | Invokes it explicitly in Codex (skill install), or pick it from `$` / `/skills` |
+
+Goals need Claude Code 2.1.139 or later (2.1.352 or later is best, because earlier versions could overrun or stop short of a turn limit) or Codex 0.128.0 or later.
+
+### Goal Writer in chat apps
+
+[`chat-versions/goal-writer/chatgpt-gemini.md`](chat-versions/goal-writer/chatgpt-gemini.md) lets a Custom GPT, Gemini Gem or Claude Project write goals that you paste into your coding agent.
+
+---
+
 ## Project structure
 
 ```
@@ -306,15 +353,21 @@ prompt-genie/
 │   │   └── references/
 │   │       ├── coding-agents.md     # Coding-task structure, failure modes, Claude Code / Codex tips
 │   │       └── model-tips.md        # Per-model formatting tips, loaded on demand
-│   └── prompt-reviewer/
-│       ├── SKILL.md                 # The eight-section review and its rules
+│   ├── prompt-reviewer/
+│   │   ├── SKILL.md                 # The eight-section review and its rules
+│   │   └── references/
+│   │       └── review-checklist.md  # Scoring anchors and failure modes by prompt type
+│   └── goal-writer/
+│       ├── SKILL.md                 # Fit check, questions, goal structure and output format
 │       └── references/
-│           └── review-checklist.md  # Scoring anchors and failure modes by prompt type
+│           └── goal-mechanics.md    # How Claude Code and Codex judge goals, finish lines by task type
 ├── chat-versions/                   # Paste-in versions, one folder per skill
 │   ├── prompt-enhancer/
 │   │   ├── chatgpt-gemini.md        # For chat apps
 │   │   └── AGENTS-snippet.md        # For AGENTS.md / CLAUDE.md / GEMINI.md
-│   └── prompt-reviewer/
+│   ├── prompt-reviewer/
+│   │   └── chatgpt-gemini.md        # For a dedicated Custom GPT, Gem or Claude Project
+│   └── goal-writer/
 │       └── chatgpt-gemini.md        # For a dedicated Custom GPT, Gem or Claude Project
 ├── .claude-plugin/
 │   ├── plugin.json                  # Claude Code plugin manifest
