@@ -26,11 +26,11 @@ Use the section for the model or tool the user named. These are conventions that
 ## Coding agents (Claude Code, Codex, Cursor, Gemini CLI, Copilot)
 See `coding-agents.md` for the full structure and the Claude Code and Codex specifics.
 
-## Image models (Midjourney, DALL·E / GPT image, Stable Diffusion, Imagen, Flux)
+## Image models (Midjourney, GPT Image, Stable Diffusion, Imagen, Flux)
 - Lead with the subject, then style, medium, composition, lighting, color palette, mood and camera/lens details.
 - Use concrete visual descriptors instead of abstract instructions.
 - Midjourney: comma-separated descriptors plus parameters such as `--ar 16:9`.
 - Stable Diffusion: also suggest a negative prompt (things to exclude).
-- DALL·E / GPT image and Imagen: natural full sentences work best.
-- **Text in the image:** if the image should show words (a logo name, a sign, a poster title), put the exact words in quotes and never exclude `text`, `letters`, `words`, `lettering` or `typography` in `--no` or a negative prompt, because that cancels the requested text. Exclude unwanted marks precisely instead, e.g. `--no watermark, signature, additional words`. If text isn't wanted at all, then `--no text` is right.
+- GPT Image and Imagen: natural full sentences work best.
+- **Text in the image:** if the image should show words (a logo name, a sign, a poster title), put the exact words in quotes and never exclude `text`, `letters`, `words`, `lettering` or `typography` in `--no` or a negative prompt, because that cancels the requested text. Exclude unwanted marks precisely instead, e.g. `--no watermark, signature`. If text isn't wanted at all, then `--no text` is right.
 - Image models spell long text poorly. Keep requested text short, and mention that the user can add lettering afterwards in a design tool if it comes out wrong.

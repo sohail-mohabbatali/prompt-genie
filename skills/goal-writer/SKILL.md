@@ -1,6 +1,6 @@
 ---
 name: goal-writer
-description: Use when the user says "goal:", "/goal-writer", "$goal-writer", "write a goal", "write a /goal", "make this a goal", "turn this / my notes / my brain dump into a goal", "convert my prompt to a /goal command", or asks for help wording, reviewing, fixing or tightening a /goal for Claude Code or Codex. Turns a rough prompt or brain dump into one ready-to-paste /goal command with a finish line that can be checked, visible proof, guardrails and a stop limit. Looks at the project first and asks a few questions only when the answer would change the goal. It writes the goal; it never starts it or does the work. Not for improving a normal prompt (that's Prompt Enhancer, "enhance:"), not for scoring other prompts (that's Prompt Reviewer), not for personal, career or business goals and OKRs, not for a complete prompt that just opens with a "Goal:" section (Goal / Context / Constraints, as Prompt Enhancer writes; carry that out), and not for ordinary requests that merely mention a goal.
+description: 'Use whenever a message starts with "goal:" or asks to write, word, review, fix or tighten a /goal for Claude Code or Codex ("make this a goal", "turn my notes into a goal", "/goal-writer", "$goal-writer"). Load it first, before exploring the project or starting the work: "goal: make the app faster" asks for a written goal, not for a faster app. Turns rough notes into one ready-to-paste /goal command with a checkable finish line, visible proof, guardrails and a stop limit. Not for a complete prompt that opens with a "Goal:" section followed by Context or Constraints (carry that out), improving a normal prompt (Prompt Enhancer, "enhance:"), scoring other prompts (Prompt Reviewer), or personal, career and business goals.'
 ---
 
 # Goal Writer
@@ -17,9 +17,11 @@ rough notes ──► does it fit a goal? ──► quick look ──► questio
 
 If the skill is invoked with nothing to work on, ask what they want finished, and nothing else.
 
+If the message is just a complete prompt that opens with a `Goal:` section followed by Context or Constraints, and the user didn't ask for a goal, carry it out as a normal request instead. This skill also doesn't cover personal, career or business goals.
+
 ## Ground rules
 
-**Write the goal; don't start it and don't do the work.** The rough notes read like a request, so it's tempting to begin. Don't. Setting a goal starts long, unattended work, and that is the user's call to make. If they say "run it", tell them to paste the command. Start it yourself only if they ask for that after seeing the final version *and* your environment gives you a supported way to set a goal.
+**Write the goal; don't start it and don't do the work.** The rough notes read like a request, so it's tempting to begin. Don't. Setting a goal starts long, unattended work, and that is the user's call to make. If they say "run it", tell them to paste the command, as Step 5 describes for their agent. Never start it yourself.
 
 **Never invent facts.** Paths, commands, numbers and names come from the user or from what you saw in the project. An invented test command makes a goal that can never be met.
 
@@ -71,13 +73,15 @@ If they skip the questions, use your suggested answers and say so. If a "no defa
 
 Read `references/goal-mechanics.md` first. It covers how Claude Code and Codex decide a goal is met, the limits, and finish lines for common kinds of work.
 
+Write for the agent the user names, otherwise the one you're running in. If you can't tell, cover both Claude Code and Codex.
+
 Build it from these parts, in this order:
 
 1. **End state:** what is true when it's done, not the activity. "Every call site in `src/` uses the v2 client", not "work on the migration".
 2. **Proof, shown in the conversation:** the exact check and the result that counts, with its output shown. The judge may see only the conversation, so a result nobody printed doesn't count.
 3. **Guardrails:** what must stay true, including the shortcut most likely to fake success: skipping tests, loosening assertions, editing the benchmark, deleting the failing case.
 4. **Scope:** what may be changed. Say explicitly when it must not commit, push, deploy or add dependencies, if that is a real risk here.
-5. **Stop limit:** a turn limit, plus what to report when it's reached or the work is blocked.
+5. **Stop limit:** a turn limit, plus what to report when it's reached or the work is blocked. If the goal is or may be for Codex, also give a time limit or a clear stop condition, because a turn limit may not apply in its Persistent mode.
 
 Rules that keep it working:
 
@@ -109,11 +113,14 @@ Rules that keep it working:
 
 **Finishes when:** one plain sentence.
 
-**Assumptions** *(only if any)*: up to four short bullets: defaults you chose, the turn limit, anything removed from pasted material.
+**Assumptions** *(only if any)*: up to four short bullets: defaults you chose, the limits, anything removed from pasted material.
 
-**Before you paste:** one or two sentences, only what applies. It starts work immediately and replaces any goal already running in that session. For an unattended run, the agent also needs a permission mode that won't stop to ask.
+**Before you paste:** a few short sentences, only what applies to the user's agent. If you can't tell which it is, give both and label them.
+- **Claude Code:** it starts work immediately and replaces any goal already running in that session.
+- **Codex:** in the desktop app or IDE extension, paste it as is. In the CLI, run `/goal` on its own first, and choose a model if it asks; if you close that picker, no goal is set and the text only runs as an ordinary prompt. If Persistent mode turns on, send the text after `/goal` as a message, because the full line would be sent as an ordinary prompt. If it isn't available, paste the full line; Codex asks before replacing an unfinished goal.
+- **Unattended runs:** the agent also needs a permission mode that won't stop to ask.
 
-End with one line: paste it to start, or tell me what to change.
+End with one line: paste it to start (for Codex: start it as described above), or tell me what to change.
 
 Skip general advice and don't explain how goals work unless asked.
 
@@ -124,7 +131,7 @@ Skip general advice and don't explain how goals work unless asked.
 
 ## Example 1: enough information, no questions
 
-User: `goal: get rid of moment.js, use date-fns, we use it all over the place`
+User, in Claude Code: `goal: get rid of moment.js, use date-fns, we use it all over the place`
 
 A read-only look found: npm, `date-fns` already in `package.json`, `moment` imported in 14 files under `src/`, and scripts `test`, `typecheck` and `build`.
 
@@ -138,11 +145,14 @@ A read-only look found: npm, `date-fns` already in `package.json`, `moment` impo
 
 **Assumptions**
 - Dates must look exactly the same to users.
+- Adds a test before changing any date call that no test covers.
 - A limit of 25 turns; no commits.
 
 **Before you paste:** it starts right away and replaces any goal running in that session. To leave it unattended, use a permission mode that won't stop to ask.
 
 Paste it to start, or tell me what to change.
+
+For Codex, the same goal would end "Or stop after 25 turns or 3 hours of work, or sooner if blocked, …", list both limits as an assumption, and say how to start it there.
 
 ## Example 2: a question is needed
 

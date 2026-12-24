@@ -16,6 +16,8 @@ Score each dimension against these anchors. When a prompt falls between two, pic
 
 Weights: Clarity 25%, Specificity 25%, Completeness 20%, Structure 15%, Output control 15%. Weighted total = Σ(score × weight), rounded to one decimal.
 
+For rules files (`CLAUDE.md`, `AGENTS.md`), the Output control anchors above don't fit, because the file has no output of its own. Score that dimension on whether the file says how to verify work: 0–2 if it says nothing, 9–10 if it gives the exact commands and the result that counts. Don't lower Completeness for edge-case handling that the file's rules don't need.
+
 ## Failure modes by prompt type
 
 ### General task prompts (chat apps)
@@ -51,3 +53,5 @@ Before showing the elite version, confirm it has:
 - An exact output format (and a schema or example if the output is parsed).
 - No contradictions, and no phrases that leave decisions to the model ("as appropriate", "sensible defaults").
 - No invented facts; placeholders for anything the original didn't give.
+
+For rules files, skip the purpose statement, general edge-case handling and output format, and add input handling or a data guard only if the file's rules deal with such input. Confirm instead that the file says how to verify work and holds only what an agent can't learn from the repo. Then compare its length with the original's: it must be no longer unless a missing fact or verification step requires it, so cut until it fits, without weakening an existing rule to make room. New policy is listed as a question, not added as a rule.

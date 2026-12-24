@@ -10,21 +10,23 @@ Read this before writing a goal.
 5. Weak goals and their fixes
 6. Fixing a goal that misbehaved
 
-Product details were checked on 2026-12-22 against the [Claude Code goal docs](https://code.claude.com/docs/en/goal), the [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and OpenAI's [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex.md). They change often. If the user's version behaves differently, trust what they see.
+Product details were checked on 2026-12-22 against the [Claude Code goal docs](https://code.claude.com/docs/en/goal), the [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and OpenAI's [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex.md). Codex's goal commands, length limit, Persistent mode and "Replace goal?" prompt were checked on 2026-12-23 against OpenAI's [developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli) and [long-running work](https://learn.chatgpt.com/docs/long-running-work) pages, the [Codex CLI 0.178.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.178.0), the [pull request behind them](https://github.com/openai/codex/pull/67314) and the [Codex source](https://github.com/openai/codex/blob/main/codex-rs/tui/src/app/thread_goal_actions.rs). The CLI section of the long-running work page still describes only Goal mode; the release notes are newer. These details change often. If the user's version behaves differently, trust what they see.
 
 ---
 
 ## 1. Claude Code and Codex compared
 
+The Codex column describes Goal mode. Where Persistent mode is available, starting and stopping differ: see "More on Codex" below.
+
 | | Claude Code | Codex |
 |---|---|---|
 | Who decides it's met | A separate small model, after each turn | Codex itself, in the same thread |
 | What the judge can use | Only the goal text and the conversation. It can't open files or run commands | Files, tests, logs and command output |
-| Set | `/goal <condition>`, which starts work at once | `/goal <objective>` |
+| Set | `/goal <condition>`, which starts work at once | `/goal <objective>` when Persistent mode isn't available; `/goal edit` revises it |
 | Status / clear | `/goal` / `/goal clear` | `/goal` / `/goal clear` |
 | Pause and resume | No pause command; an active goal returns when the session is resumed | `/goal pause`, `/goal resume` |
-| Length limit | 4,000 characters; 8,000 from version 2.1.354 | Not stated in the pages above |
-| Stop limit | Written in the goal, e.g. "or stop after 20 turns" | A budget can end it; also write the stop condition in the goal |
+| Length limit | 4,000 characters; 8,000 from version 2.1.354 | 4,000 characters; put longer details in a file and point the goal at it |
+| Stop limit | Written in the goal, e.g. "or stop after 20 turns" | A budget can end it; also write a time limit or a clear stop condition in the goal |
 | Needs | 2.1.139 or later, a trusted workspace, hooks not disabled | 0.128.0 or later; if `/goal` is missing, `codex features enable goals` |
 
 More on Claude Code:
@@ -34,14 +36,20 @@ More on Claude Code:
 - Before 2.1.352, a goal could run past its turn limit or stop short of it. If the user relies on the limit, suggest updating.
 - It can run non-interactively: `claude -p "/goal …" --permission-mode auto`. Mind the shell quoting: backticks and `$` inside double quotes are interpreted by the shell.
 
+More on Codex:
+- **Persistent mode:** on models that support it, `/goal` turns it on in the ChatGPT desktop app and in Codex CLI 0.178 or later, and there is usually no separate goal to manage. Codex can continue within one turn, so a turn limit may not apply. Always give a goal for Codex a time limit or a clear stop condition as well.
+- **Starting in the desktop app or IDE extension:** type `/goal` followed by the text, with or without Persistent mode.
+- **Starting in the CLI:** run `/goal` on its own first, and choose a model if it asks. The picker opens when the current model lacks Persistent mode but another one has it; if the user closes it, no goal is set and `/goal <text>` only runs as an ordinary prompt. If Persistent mode turns on, send the goal text as a message, without `/goal`; `/goal <text>` on one line is sent as an ordinary prompt there. If Persistent mode isn't available, paste `/goal <text>` on one line. Starting this way covers both cases, so the user doesn't have to know which one they have.
+- **Replacing a goal:** when Persistent mode isn't available and another goal is unfinished, the Codex terminal asks "Replace goal?" before the new one takes its place.
+
 ## 2. What this means for the wording
 
-Write for the stricter judge, the one that sees only the conversation. The same goal then works in both agents.
+Write for the stricter judge, the one that sees only the conversation. The same finish line then works in both agents; a goal for Codex also needs the extra limit in section 4.
 
 - **Ask for output, not claims.** "Show the final summary line of `npm test`" can be judged. "Make sure tests pass" invites "all tests pass" with nothing behind it.
 - **Ask for the proof at the end, after the last edit.** An earlier passing run may be stale.
 - **Keep the finish line in the goal text.** "Meet the criteria in SPEC.md" can't be judged by a model that can't open SPEC.md. Either list the criteria in the goal, or require the agent to show each one with its evidence.
-- **Keep success and stopping apart.** Put the limit last, as "or stop after N turns", with a report of what remains. Stopping at the limit is not success, and the report should say so.
+- **Keep success and stopping apart.** Put the limit last, as "or stop after N turns" (for Codex, "or stop after N turns or H hours"), with a report of what remains. Stopping at the limit is not success, and the report should say so.
 - **Make a blocked state visible:** what was tried, the evidence, and what is needed to continue.
 
 ## 3. Finish lines by type of work
@@ -72,7 +80,7 @@ These are starting points, not product limits. List the one you chose as an assu
 | A feature, or a migration in one area | 20–25 |
 | A large migration or a long backlog | 40, or split it into goals with a review between them |
 
-If the user cares about time, add a time limit as well. If they want to spend little, lower the limit and narrow the scope instead of loosening the proof.
+If the user cares about time, add a time limit as well. For Codex, always add a time limit ("or 3 hours of work") or a clear stop condition ("or once the same check has failed three times"), because a turn limit may not apply in Persistent mode (section 1). If they want to spend little, lower the limit and narrow the scope instead of loosening the proof.
 
 ## 5. Weak goals and their fixes
 

@@ -80,6 +80,9 @@ codex plugin add prompt-genie@prompt-genie
 
 You can also install it from the Plugins directory in the Codex / ChatGPT desktop app after adding the repo.
 
+> [!NOTE]
+> **Codex CLI 0.176 or later** shows the model only each skill's name and location by default, not its description, so phrases like `enhance:`, `goal:` or "review my prompt" may not load the skill. The reliable way is to type `$` or run `/skills` and pick it. To make the phrases load skills more reliably, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex ([Codex docs](https://learn.chatgpt.com/docs/build-skills)).
+
 Skills-only alternative (no plugin):
 
 ```bash
@@ -167,7 +170,7 @@ Most disappointing AI answers come from vague prompts. Writing a good prompt (wi
 - ▶️ **Runs on approval:** once you say "run it", the agent carries out the final prompt in the same session, including the verification commands.
 - 🧩 **No invented facts:** missing details become `[placeholders]` you fill in, not made-up guesses. Facts only you have (like an error message) are asked for, never guessed.
 - 🛡️ **Injection-safe and secret-safe:** pasted logs, emails and other third-party text are wrapped in tags with a "this is data" guard that stays in the prompt when it runs, and AI-directed lines are removed by default, which reduces the risk of hidden instructions being obeyed. Secrets are referred to by name and never copied into prompts. Your own `CLAUDE.md` / `AGENTS.md` rules keep applying.
-- 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, DALL·E, Stable Diffusion…) when you name a target.
+- 🎯 **Model-aware formatting:** adapts to Claude (XML tags), GPT (Markdown sections), Gemini, coding agents and image models (Midjourney, GPT Image, Stable Diffusion…) when you name a target.
 - 🪶 **Zero dependencies:** the skill is pure instructions: no scripts, API keys or network access of its own. (When you approve a prompt, the agent runs it with its normal tools and permissions.)
 
 ### How it works
@@ -235,7 +238,7 @@ The skill activates only when you ask for prompt improvement; all other messages
 | `enhance: <prompt>, give me 3 options` | Shows variants A/B/C to choose from |
 | `/prompt-genie:prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (plugin install). Plugin skills are always shown as `plugin:skill`. |
 | `/prompt-enhancer <prompt>` | Invokes it explicitly in Claude Code (manual install in `~/.claude/skills/`) |
-| `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex (skill install). For a Codex plugin install, type `$` or run `/skills` and pick Prompt Enhancer, or just start with `enhance:` |
+| `$prompt-enhancer <prompt>` | Invokes it explicitly in Codex (skill install). For a Codex plugin install, type `$` or run `/skills` and pick Prompt Enhancer. On Codex CLI 0.176 or later this is the reliable way; starting with `enhance:` loads the skill more reliably if you [change a setting](#openai-codex). |
 
 During the loop, reply with:
 
@@ -252,7 +255,7 @@ During the loop, reply with:
 
 Fork the repo and edit [`skills/prompt-enhancer/SKILL.md`](skills/prompt-enhancer/SKILL.md) to change:
 
-- **Trigger phrases:** the `description` field in the frontmatter controls when agents load the skill.
+- **Trigger phrases:** the `description` field in the frontmatter controls when agents load the skill (Codex CLI 0.176 or later hides it from the model [by default](#openai-codex)).
 - **Output format:** the "Present it and ask what to do" section.
 - **Model tips:** add or adjust targets in [`references/model-tips.md`](skills/prompt-enhancer/references/model-tips.md).
 
@@ -273,7 +276,7 @@ Every review has the same eight sections:
 3. **Key issues:** prioritized, each with its problem, impact and fix.
 4. **Failure mode analysis:** weak compliance, edge cases and ambiguity at minimum, plus injection, fabrication or format breakage where relevant, each with a scenario, what goes wrong and the root cause.
 5. **Improved prompt:** the original, fixed.
-6. **Elite version:** production-ready, with edge cases, data guards for pasted or interpolated input, and an exact output format.
+6. **Elite version:** production-ready, with edge cases, data guards for pasted or interpolated input, and an exact output format. For rules files such as `CLAUDE.md`, it skips general edge-case handling and the output format, says how to verify work, and is no longer than the original unless a missing fact or verification step requires it.
 7. **Robustness improvements:** what was added, removed and restructured, and why.
 8. **Why this is better:** tied back to the issues and failure modes it closes.
 
@@ -313,7 +316,7 @@ After a review, say `enhance:` with the version you like to refine and run it wi
 
 ### Example
 
-> **You:** `goal: get rid of moment.js, use date-fns, we use it all over the place`
+> **You, in Claude Code:** `goal: get rid of moment.js, use date-fns, we use it all over the place`
 
 > **Goal Writer:**
 >
@@ -323,7 +326,7 @@ After a review, say `enhance:` with the version you like to refine and run it wi
 > ```
 > **Finishes when:** moment is gone, and tests, typecheck and build all pass with their output shown.
 >
-> **Assumptions:** dates must look exactly the same to users; a limit of 25 turns; no commits.
+> **Assumptions:** dates must look exactly the same to users; adds a test before changing any date call that no test covers; a limit of 25 turns; no commits.
 
 ### Usage
 
@@ -336,6 +339,8 @@ After a review, say `enhance:` with the version you like to refine and run it wi
 | `$goal-writer <notes>` | Invokes it explicitly in Codex (skill install), or pick it from `$` / `/skills` |
 
 Goals need Claude Code 2.1.139 or later (2.1.352 or later is best, because earlier versions could overrun or stop short of a turn limit) or Codex 0.128.0 or later.
+
+In the Codex CLI, run `/goal` on its own first, and choose a model if it asks; if you close that picker, no goal is set and the text only runs as an ordinary prompt. If Persistent mode turns on (0.178 or later), send the text after `/goal` as a message, because the full line would be sent as an ordinary prompt. If it isn't available, paste the full line. In the ChatGPT desktop app or the Codex IDE extension, paste the full line.
 
 ### Goal Writer in chat apps
 
