@@ -326,7 +326,7 @@ After a review, say `enhance:` with the version you like to refine and run it wi
 > ```
 > **Finishes when:** moment is gone, and tests, typecheck and build all pass with their output shown.
 >
-> **Assumptions:** dates must look exactly the same to users; adds a test before changing any date call that no test covers; a limit of 25 turns; no commits.
+> **Assumptions:** dates must look exactly the same to users; adds a test before changing any date call that no test covers; a limit of 25 turns; no commits, pushes or new dependencies.
 
 ### Usage
 

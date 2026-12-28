@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
-- Prompt Reviewer: rules files (`CLAUDE.md`, `AGENTS.md`) get their own yardstick. Improved versions skip the role, task and output format, Output control is scored on whether the file says how to verify work, and the elite version is compared with the original and cut until it's no longer, unless a missing fact or verification step requires it. New policy is listed as a question, not added as a rule.
+- Prompt Reviewer: rules files (`CLAUDE.md`, `AGENTS.md`) get their own yardstick. Improved versions skip the role, task and output format, Output control is scored on whether the file says how to verify work, and the elite version is compared with the original and cut until it's no longer, unless a missing fact or verification step requires it. New policy is listed as a question, not added as a rule. Without access to the repo, rules are kept and listed as possible cuts.
 - Goal Writer never starts a goal itself. "Run it" now always gets the same answer: paste the command.
 - Goal Writer: updated Codex facts, namely the 4,000-character limit, `/goal edit`, the "Replace goal?" prompt and Persistent mode. In Codex CLI 0.178 or later a pasted `/goal <text>` line can be sent as an ordinary prompt, so goals for Codex now come with steps to start them that work with or without Persistent mode. They also get a time limit or a clear stop condition, because a turn limit may not apply.
 
@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Goal Writer's and Prompt Reviewer's descriptions now lead with when to use the skill and say to load it first, so agents are less likely to start the work or read the file without it.
 - README: Codex CLI 0.176 or later leaves skill descriptions out by default, so trigger phrases may not load a skill there. It now recommends `$` or `/skills` and names the setting that restores descriptions. Goal Writer's instructions also repeat what the skill isn't for, for agents that never see the description.
 - Image tips no longer recommend `additional words` in Midjourney's `--no`, which could cancel requested lettering, and name GPT Image instead of the retired DALL·E.
-- Goal Writer's example lists the tests it adds as an assumption, as its own rules require.
+- Goal Writer's example and its rule about assumptions now agree: additions that change the work or its limits are listed, such as added tests or no new dependencies. Routine guards against faked success aren't.
 - Prompt Reviewer and its chat version put each version in a code fence longer than any fence inside it, so prompts that contain long fences stay copyable.
 - The Goal Writer chat version names the cause before correcting a goal that misbehaved.
 
