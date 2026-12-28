@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prompt-genie",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "A growing collection of prompt skills for coding agents and chat. Prompt Enhancer turns rough prompts into clear ones, refines them with you and runs them once you approve. Prompt Reviewer audits a prompt with a critique, a weighted score, failure modes and improved versions, without ever running it. Goal Writer turns rough notes into a ready-to-paste /goal command with a finish line the agent can prove.",
   "author": {
     "name": "Sohail Mohabbat Ali",

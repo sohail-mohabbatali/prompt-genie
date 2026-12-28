@@ -9,7 +9,7 @@
 [Agent Skills](https://agentskills.io) packaged as one plugin, built for development in **Claude Code** and **OpenAI Codex**. They also work in **Claude apps**, **Gemini CLI**, **Cursor** and any agent that supports skills, with drop-in versions for **ChatGPT** and **Gemini** web.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.2.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.1-green.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-8A2BE2.svg)](https://agentskills.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 

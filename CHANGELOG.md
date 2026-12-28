@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-28
+
 ### Changed
 - Prompt Reviewer: rules files (`CLAUDE.md`, `AGENTS.md`) get their own yardstick. Improved versions skip the role, task and output format, Output control is scored on whether the file says how to verify work, and the elite version is compared with the original and cut until it's no longer, unless a missing fact or verification step requires it. New policy is listed as a question, not added as a rule. Without access to the repo, rules are kept and listed as possible cuts.
 - Goal Writer never starts a goal itself. "Run it" now always gets the same answer: paste the command.
@@ -103,7 +105,8 @@ The plugin is now **Prompt Genie**, a collection of prompt skills. Prompt Enhanc
 - Plugin manifests for Claude Code (with a marketplace), OpenAI Codex and Gemini CLI.
 - Paste-in versions for ChatGPT, Gemini web and other chat apps, plus an `AGENTS.md` snippet.
 
-[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/sohail-mohabbatali/prompt-genie/compare/v2.0.0...v2.0.1
